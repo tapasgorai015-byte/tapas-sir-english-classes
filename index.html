@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAPAS SIR ENGLISH CLASSES</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        /* --- SECURITY --- */
+        * { -webkit-user-select: none; user-select: none; box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
+
+        /* --- VARIABLES --- */
+        :root { 
+            --bg-color: #f0f2f5; 
+            --card-bg: #ffffff; 
+            --text-color: #333; 
+            --sub-text: #666; 
+            --border-color: #eee; 
+            --accordion-bg: #fff; 
+            --panel-bg: #fff;
+            --notice-bg: #fff3cd;
+            --notice-text: #856404;
+            --notice-border: #ffeeba;
+            --modal-bg: #ffffff;
+            --input-bg: #fff;
+        }
+  /* Google Review Button Style */
+.google-review-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #4285F4;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 10px; 
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.3s;
+}
+.google-review-btn:hover {
+  background-color: #3367D6;
+}
+.star {
+    margin-right: 8px;
+    color: #FFD700;
+    font-size: 16px;
+}      
+        /* DARK MODE */
+        @media (prefers-color-scheme: dark) {
+            :root { 
+                --bg-color: #121212; 
+                --card-bg: #1e1e1e; 
+                --text-color: #e0e0e0; 
+                --sub-text: #aaaaaa; 
+                --border-color: #333; 
+                --accordion-bg: #2d2d2d; 
+                --panel-bg: #252525;
+                --notice-bg: #3e3e3e; 
+                --notice-text: #ffd700; 
+                --notice-border: #555;
+                --modal-bg: #1e1e1e;
+                --input-bg: #333;
+            }
+        }
+
+        body { font-family: 'Poppins', 'Hind Siliguri', sans-serif; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; text-align: center; padding-bottom: 80px; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+        
+        /* Admission Tag Fixed (Lowered) */
+        .admission-tag { 
+    position: absolute;   /* এটা absolute হতেই হবে */
+    top: -5px;            /* বক্সের উপরে কাঁধ বরাবর */
+    left: 0;              /* একদম বাম দিকে */
+    background: linear-gradient(90deg, #ff0000, #d63031); 
+    color: white; 
+    padding: 8px 15px; 
+    font-size: 13px; 
+    font-weight: bold; 
+    border-radius: 0 20px 20px 0; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+    z-index: 900; 
+    display: none; 
+    animation: pulseTag 2s infinite; 
+    border: 2px solid white; 
+}
+        @keyframes pulseTag { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        .marquee-container { background: var(--notice-bg); border-top: 2px solid #e17055; border-bottom: 2px solid #e17055; padding: 8px 0; margin-top: 20px; overflow: hidden; position: relative; width: 100%; display: none; z-index: 800; }
+        .marquee-text { white-space: nowrap; display: inline-block; padding-left: 100%; animation: marquee 12s linear infinite; font-weight: 800; font-size: 16px; color: #d63031; }
+        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+        #intro-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10010; transition: opacity 0.6s ease-out; }
+        .intro-logo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 25px; animation: floatImg 3s ease-in-out infinite; }
+        @keyframes floatImg { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        .enter-btn { background: linear-gradient(to right, #0984e3, #00cec9); color: white; padding: 15px 50px; border-radius: 30px; font-size: 18px; font-weight: bold; border: none; margin-top: 30px; cursor: pointer; animation: pulseBtn 2s infinite; }
+        @keyframes pulseBtn { 0% { transform: scale(1); } 70% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        .container { padding: 10px; display: none; }
+        .card { background: var(--card-bg); max-width: 400px; margin: 10px auto; padding: 30px 20px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); position: relative; transition: background 0.3s; }
+        .coin-box { position: absolute; top: -5px; right: 10px; background: linear-gradient(45deg, #f1c40f, #f39c12); color: #fff; padding: 8px 15px; border-radius: 20px; font-weight: bold; font-size: 14px; box-shadow: 0 4px 10px rgba(243, 156, 18, 0.4); display: flex; align-items: center; gap: 5px; z-index: 5000; cursor: pointer; pointer-events: auto; }
+        
+        .yt-promo-btn { background: linear-gradient(45deg, #ff0000, #c0392b); color: white; width: 95%; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: bold; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; margin: 15px auto; box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3); border: 2px solid white; animation: pulseYt 2s infinite; }
+        input { width: 85%; padding: 14px; margin: 20px 0; border: 2px solid var(--border-color); border-radius: 10px; font-size: 18px; text-align: center; background: var(--input-bg); color: var(--text-color); }
+        .search-btn { background-color: #28a745; color: white; width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; }
+        
+        .visible-card { padding:15px; border-radius:10px; margin-top:15px; text-align:left; border-left:5px solid; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+        .topper-card { background: var(--notice-bg); border-color:orange; display:none; }
+        .word-card { background: var(--panel-bg); border: 1px solid #00cec9; border-left: 5px solid #00cec9; }
+        .earner-card { background: var(--panel-bg); border: 1px solid #2196f3; border-left: 5px solid #2196f3; display:none; }
+        
+        #sir-msg-box { background-color: var(--notice-bg); color: var(--notice-text); border: 2px solid var(--notice-border); padding: 15px; margin-top: 20px; border-radius: 12px; display: none; text-align: left; animation: pulseNotice 3s infinite alternate; }
+        
+        .accordion { background-color: var(--accordion-bg); color: var(--text-color); cursor: pointer; padding: 15px; width: 100%; border: none; text-align: left; outline: none; font-size: 16px; font-weight: 600; transition: 0.4s; border-radius: 10px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border-color); }
+        .active, .accordion:hover { background-color: var(--panel-bg); color: #0984e3; border-color: #0984e3; }
+        .accordion:after { content: '\002B'; font-weight: bold; margin-left: 5px; font-size: 20px; }
+        .active:after { content: "\2212"; }
+        .panel { padding: 0; background-color: var(--panel-bg); max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-bottom: 5px; color: var(--text-color); }
+
+        .pdf-grid { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 10px; }
+        .pdf-btn { background: #ff4757; color: white; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); transition: transform 0.2s; border: none; width: 100%; box-sizing: border-box; font-size: 14px; cursor: pointer; }
+        
+        .video-card { background: #000; margin: 15px 0; border-radius: 10px; overflow: hidden; position: relative; padding-bottom: 56.25%; height: 0; cursor: pointer; }
+        .video-card img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+        .play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: rgba(255, 0, 0, 0.8); border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+        .play-icon:after { content: ''; border-style: solid; border-width: 10px 0 10px 20px; border-color: transparent transparent transparent white; margin-left: 5px; }
+
+        .action-buttons, .social-row { display: flex; gap: 10px; justify-content: center; margin: 15px 0; }
+        .act-btn, .social-btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: bold; color: white; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 13px; }
+        .share-reward-btn { background: linear-gradient(45deg, #000000, #444444); color: #ffd700; width: 95%; margin: 20px auto 5px auto; padding: 15px; border-radius: 30px; font-weight: 800; border: 2px solid #ffd700; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; animation: pulseGold 2s infinite; }
+        
+        #result-content { display: none; text-align: left; padding: 15px; background: var(--bg-color); border-radius: 10px; }
+        .private-note { background: #ffeaea; border: 2px dashed #d63031; color: #d63031; padding: 10px; margin-top: 15px; border-radius: 8px; font-weight: bold; text-align: center; }
+        .back-btn { background: #555; color: white; width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; margin-top: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+        .zone-btn { width: 100%; padding: 20px; border-radius: 15px; border: none; color: white; font-weight: bold; font-size: 18px; margin: 10px 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .zone-kids { background: linear-gradient(135deg, #00cec9, #6c5ce7); }
+        .zone-adult { background: linear-gradient(135deg, #2c3e50, #4ca1af); }
+
+        #payment-modal, #coin-modal, #game-menu-modal, #game-play-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 10000; display: none; justify-content: center; align-items: center; flex-direction: column; overflow-y: auto; }
+        
+        /* --- BENGALI COIN MODAL STYLE --- */
+        .coin-modal-box { background: white; width: 90%; max-width: 350px; padding: 25px; border-radius: 20px; text-align: center; position: relative; font-family: 'Hind Siliguri', sans-serif; }
+        .coin-title { font-size: 24px; font-weight: 800; color: #2c3e50; margin-bottom: 5px; }
+        .coin-sub { font-size: 14px; color: #555; margin-bottom: 20px; }
+        .coin-display { background: #fff9c4; border: 2px dashed #f1c40f; border-radius: 15px; padding: 15px; margin: 10px 0; }
+        .coin-amt { font-size: 35px; font-weight: 900; color: #f39c12; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .coin-req { background: #eee; color: #666; padding: 8px; border-radius: 5px; font-size: 12px; margin: 15px 0; }
+        
+        .modal-box { background: var(--card-bg); color: var(--text-color); width: 90%; max-width: 350px; padding: 25px; border-radius: 20px; text-align: center; position: relative; }
+
+        #custom-alert-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 12000; display: none; justify-content: center; align-items: flex-end; padding-bottom: 50px; }
+        .alert-box { background: var(--card-bg); color: var(--text-color); width: 90%; max-width: 350px; padding: 20px; border-radius: 20px; text-align: center; box-shadow: 0 -5px 20px rgba(0,0,0,0.3); animation: slideUp 0.3s ease-out; position: relative; overflow: hidden; }
+        .alert-box h3 { margin-top: 0; font-size: 22px; }
+        .alert-box p { font-size: 16px; margin: 10px 0 20px 0; color: var(--sub-text); font-weight: 600; }
+        .alert-correct { border-top: 10px solid #2ecc71; } .alert-correct h3 { color: #2ecc71; }
+        .alert-wrong { border-top: 10px solid #ff7675; } .alert-wrong h3 { color: #ff7675; }
+        
+        .g-btn { width: 100%; padding: 15px; background: var(--modal-bg); border: 1px solid var(--border-color); border-left: 5px solid #6c5ce7; margin-bottom: 10px; border-radius: 10px; text-align: left; font-weight: bold; cursor: pointer; color: var(--text-color); }
+        .q-opt-btn { width: 100%; padding: 14px; margin: 8px 0; border: 2px solid var(--border-color); border-radius: 12px; background: var(--modal-bg); text-align: left; font-weight: bold; cursor: pointer; color: var(--text-color); }
+        .q-opt-btn.correct { background: #2ecc71 !important; color: white; border-color: #2ecc71; }
+        .q-opt-btn.wrong { background: #e74c3c !important; color: white; border-color: #e74c3c; }
+        
+        .speak-btn { background: none; border: none; color: #0984e3; font-size: 20px; cursor: pointer; margin-left: 8px; vertical-align: middle; }
+        .watermark-brand { margin-top: 25px; font-size: 13px; color: #bdc3c7; font-weight: 600; opacity: 0.9; line-height: 1.5; }
+        .win-inp { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 14px; color: #333; background: #fff; }
+        .wp-btn { background: #25D366; color: white; width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; margin-top: 10px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .footer { font-size: 12px; color: var(--sub-text); margin-top: 30px; margin-bottom: 10px; }
+        .disclaimer { font-size: 11px; color: #999; margin: 10px 20px; border-top: 1px solid #eee; padding-top: 10px; line-height: 1.4; }
+        /* --- নতুন স্টাইল: শাইন এফেক্ট --- */
+        #app-header h2 {
+            background: linear-gradient(to right, #0984e3, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            text-shadow: 0px 4px 10px rgba(108, 92, 231, 0.2);
+        }
+        .shine-effect { position: relative; overflow: hidden; }
+        .shine-effect::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent);
+            transform: skewX(-25deg); animation: shineAnim 3s infinite;
+        }
+        @keyframes shineAnim { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
+    </style>
+</head>
+<body>
+
+<div id="intro-screen">
+    <img src="https://i.postimg.cc/L62qSpNP/IMG-20251226-230110.png" alt="Logo" class="intro-logo">
+    <h1 class="intro-title" style="color: #2c3e50; font-size: 38px; font-weight: 900; text-shadow: 2px 2px 0px #fff; margin-bottom: 5px;">TAPAS SIR</h1>
+<p class="intro-subtitle" style="color: #444; font-size: 16px; font-weight: bold; letter-spacing: 4px; text-transform: uppercase; background: rgba(255,255,255,0.4); padding: 5px 15px; border-radius: 20px;">English Classes</p>
+    <button class="enter-btn" onclick="manualEnter()">Tap to Enter <i class="fa-solid fa-arrow-right"></i></button>
+</div>
+
+<div class="container" id="main-app">
+    <div id="marquee-box" style="background: linear-gradient(90deg, #0f2027, #203a43, #2c5364); height: 42px; border-bottom: 3px solid #f1c40f; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 50; overflow: hidden;">
+    <marquee width="100%" direction="left" scrollamount="6" style="color: #fff; font-weight: 900; font-size: 16px; line-height: 42px; text-shadow: 0.5px 0px 0px #fff; margin: 0;">
+         <span id="marquee-content">📢 Please Wait...</span>
+    </marquee>
+</div>
+
+    <div class="card">
+    <div class="admission-tag" id="admission-tag"><i class="fa-solid fa-star"></i> <span id="tag-text"></span></div>
+        <div class="coin-box" id="coin-box" onclick="openCoinModal()">
+            <i class="fa-solid fa-coins" style="color:#ffd700;"></i> <span id="coin-balance">0</span>
+        </div>
+
+        <div id="app-header">
+            <h2 style="color: #3867d6; font-size: 24px; font-weight: 900; margin-bottom: 5px; text-transform: uppercase; white-space: nowrap;">TAPAS SIR ENGLISH CLASSES</h2>
+<p style="color: var(--sub-text); font-size: 13px; margin-top: 0;">Complete Solution for English Learning</p>
+        </div>
+
+        <div id="search-section">
+        <div id="homepage-bday" style="display:none; margin: 10px auto; width: 95%; animation: fadeIn 1s;"></div>
+            <a id="yt-promo-btn" href="#" target="_blank" class="yt-promo-btn">
+                <i class="fa-brands fa-youtube" style="font-size:24px;"></i> Watch Free Classes on YouTube
+            </a>
+            <input type="number" id="phoneInput" placeholder="Enter Phone Number to Check Fees">
+            <button class="search-btn" onclick="startSearch()">Check Fees Status</button>
+            <div id="statusMsg" style="margin-top:10px;"></div>
+        </div>
+
+        <div id="result-content"></div>
+
+        <div id="home-content">
+            <button class="search-btn shine-effect" style="background: linear-gradient(45deg, #6c5ce7, #a29bfe); margin-top: 15px;" onclick="openPaymentModal()">
+    <i class="fa-solid fa-qrcode"></i> Pay Fees Online (UPI)
+</button>
+
+            <div class="action-buttons">
+                <a href="tel:+918101355576" class="act-btn" style="background:#0984e3;"><i class="fa-solid fa-phone"></i> Call Sir</a>
+                <a href="https://maps.app.goo.gl/idMpViDq2FgeUwfB6" target="_blank" class="act-btn" style="background:#e17055;"><i class="fa-solid fa-location-dot"></i> Location</a>
+            </div>
+<a href="https://wa.me/918101355576?text=Respected Sir,%0aMy Name is: __________%0aClass: __________%0aVillage: __________%0a%0aI want to know about: ________________" target="_blank" style="text-decoration:none;">
+    <button class="act-btn shine-effect" style="background: linear-gradient(45deg, #25D366, #128C7E); width: 100%; margin: 10px 0; font-size: 16px; border: 2px solid white; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <i class="fa-brands fa-whatsapp" style="font-size: 22px;"></i> Chat with Sir
+    </button>
+</a>
+            <div class="social-row">
+                <a href="https://www.facebook.com/share/19CBZFCvM4/" target="_blank" class="social-btn" style="background: #1877F2;"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                <a href="https://www.instagram.com/tapassirenglishclasses?igsh=ZHQ5a2RncXFpbG9t" target="_blank" class="social-btn" style="background: linear-gradient(45deg, #f09433, #bc1888);"><i class="fa-brands fa-instagram"></i> Instagram</a>
+            </div>
+
+            <div id="exam-timer" style="background: linear-gradient(135deg, #ff7675, #d63031); color: white; padding: 15px; margin: 15px 0; border-radius: 12px; display: none;">
+                <div style="font-size:14px;">⏳ <span id="exam-name">Exam</span> in:</div>
+                <div style="font-size: 30px; font-weight: 800;" id="days-left">Calculating...</div>
+            </div>
+
+            <div id="exam-timer-2" style="background: linear-gradient(135deg, #0984e3, #74b9ff); color: white; padding: 15px; margin: 15px 0; border-radius: 12px; display: none;">
+                <div style="font-size:14px;">⏳ <span id="exam-name-2">Exam</span> in:</div>
+                <div style="font-size: 30px; font-weight: 800;" id="days-left-2">Calculating...</div>
+            </div>
+
+            <div id="topper-section" class="visible-card topper-card">
+                <div style="font-weight:bold; color:orange;"><i class="fa-solid fa-trophy"></i> Student of the Week</div>
+                <div id="topper-name" style="margin-top:5px; font-weight:600;"></div>
+            </div>
+
+            <div id="word-section" class="visible-card word-card"> 
+                <div style="font-weight:bold; color:#00cec9;"><i class="fa-solid fa-book-open"></i> Word of the Day</div>
+                <div id="daily-word" style="margin-top:5px; font-weight:600;">Loading...</div>
+            </div>
+
+            <div id="top-earner-section" class="visible-card earner-card" style="margin-top: 15px; border-left: 5px solid #2196f3;">
+                <div style="font-weight:bold; color:#2196f3;"><i class="fa-solid fa-crown"></i> Top Coin Earner</div>
+                <div id="top-earner-name" style="margin-top:5px; font-weight:800; font-size: 18px;">Loading...</div>
+            </div>
+
+            <h3 style="text-align:left; border-left: 4px solid #6c5ce7; padding-left: 10px; margin-top: 25px;">Play & Learn</h3>
+            <div style="display: flex; gap: 10px;">
+                <button class="zone-btn zone-kids" onclick="openGameMenu('kids')"><i class="fa-solid fa-shapes"></i> KIDS ZONE</button>
+                <button class="zone-btn zone-adult" onclick="openGameMenu('adult')"><i class="fa-solid fa-graduation-cap"></i> SENIOR ZONE</button>
+            </div>
+
+            <button class="accordion" onclick="toggleAcc(this)"><span><i class="fa-solid fa-file-pdf" style="color:#e17055;"></i> PDF Library</span></button>
+            <div class="panel">
+                <div id="pdf-container" class="pdf-grid"><p style="font-size:12px; color:#666;">Loading Notes...</p></div>
+            </div>
+
+            <button class="accordion" onclick="toggleAcc(this)"><span><i class="fa-solid fa-tv" style="color:#0984e3;"></i> Smart Classroom</span></button>
+            <div class="panel">
+                <div id="video-section" style="margin-top:15px; display:none;">
+                    <p style="font-size:12px; color:var(--sub-text);">Recent Classes:</p>
+                    <div id="video1-card" class="video-card"></div>
+                    <div id="video2-card" class="video-card"></div>
+                </div>
+            </div>
+
+            <button class="accordion" onclick="toggleAcc(this)"><span><i class="fa-solid fa-pen-nib" style="color:#00b894;"></i> Submit Written Homework</span></button>
+            <div class="panel">
+                <div style="padding:15px; text-align:center;">
+                    <p style="font-size:13px; color:var(--text-color); margin-bottom:10px;">আজকের বর্ণনামূলক প্রশ্ন বা হোমওয়ার্ক জমা দিতে নিচের বাটনে ক্লিক করুন।</p>
+                    <a href="https://forms.gle/FPYZqD5LfDaFmFez7" target="_blank" style="text-decoration:none;">
+                        <button class="act-btn" style="background:#6c5ce7; width:100%; font-size:14px;"><i class="fa-brands fa-google"></i> Open Answer Form</button>
+                    </a>
+                </div>
+            </div>
+
+            <button class="accordion" onclick="toggleAcc(this)"><span><i class="fa-solid fa-user-tie" style="color:#6c5ce7;"></i> About Tapas Sir</span></button>
+            <div class="panel">
+                <div style="padding: 10px; text-align: left; line-height: 1.6; color: var(--text-color);">
+                    <h3 style="color:#0984e3; margin-bottom: 5px;">Tapas Sir</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>👨‍🏫 <b>13+ Years</b> of Teaching Experience</li>
+                        <li>📚 WB Board Specialist (Class V–XII)</li>
+                        <li>🎓 <b>200+ Students</b> every year</li>
+                    </ul>
+                    <p style="font-style: italic; color: #e17055; font-weight: bold; margin-top: 10px; text-align: center;">"English is not a subject, it is a skill."</p>
+                </div>
+            </div>
+
+            <button class="accordion" onclick="toggleAcc(this)"><span><i class="fa-solid fa-triangle-exclamation" style="color:#d63031;"></i> Complaint Box</span></button>
+            <div class="panel">
+                <div style="background:var(--panel-bg); padding:10px; border-radius:8px; border:1px dashed #ff7675; margin:10px 0;">
+                    <textarea id="complaintText" placeholder="Write your problem..." style="width:90%; padding:8px; border:1px solid #ccc; border-radius:5px; margin-top:5px; background: var(--input-bg); color: var(--text-color);"></textarea>
+                    <button onclick="sendComplaint()" style="background:#d63031; color:white; border:none; padding:8px 15px; border-radius:5px; margin-top:5px; font-size:12px; cursor:pointer;">Submit</button>
+                </div>
+                <a href="https://forms.gle/V1jj587E6EzDuYuK7" target="_blank" style="text-decoration:none;">
+                    <button style="background:#555; color:white; width:100%; padding:10px; border:none; border-radius:8px; margin-top:5px; font-size:12px;">Or Submit Anonymously</button>
+                </a>
+            </div>
+
+            <div id="sir-msg-box"><i class="fa-solid fa-bullhorn"></i> <b>Notice:</b> <span id="sir-msg-content"></span></div>
+
+            <button class="share-reward-btn" onclick="startSmartShare()">
+                <i class="fa-solid fa-gift"></i> Share App (Get 5 Coins) <i class="fa-solid fa-coins"></i>
+            </button>
+            
+            <div class="disclaimer" style="text-align: justify; margin: 20px; font-size: 10px; color: #aaa; border: 1px solid #eee; padding: 10px; border-radius: 8px;">
+    <b>⚠️ Disclaimer & Policy:</b><br>
+    This app is exclusively designed for the students of <b>Tapas Sir English Classes</b> for educational assistance and internal management. <br><br>
+    1. <b>Data Accuracy:</b> While we strive for accuracy, the institution is not responsible for inadvertent data entry errors. Please confirm with Sir directly in case of doubt.<br>
+    2. <b>Payments:</b> We use third-party UPI apps for fees. Please verify the recipient name (Tapas Gorai) before any transaction. We are not liable for failed bank transactions.<br>
+    3. <b>Privacy:</b> Your phone number and data are secure and never shared with third parties.<br>
+    4. <b>Security Alert:</b> Tapas Sir will <b style="color:#d63031;">NEVER ASK FOR OTP</b> or Password. Please do not share any OTP with anyone claiming to be from the tuition.
+</div>
+            <div style="text-align:center; margin-top:40px; margin-bottom:20px; color:#b2bec3; font-size:12px;">
+    <p>App Version: 1.0</p>
+</div>
+</div>
+
+<div id="game-menu-modal">
+    <div class="modal-box">
+        <h3 id="menu-title" style="margin-top:0;">Menu</h3>
+        <div id="game-list">Loading...</div>
+        <button onclick="closeGameMenu()" style="background:#ff7675; color:white; width:100%; padding:10px; border:none; border-radius:10px; margin-top:15px; font-weight:bold;">EXIT</button>
+    </div>
+</div>
+
+<div id="game-play-modal" style="background:var(--bg-color);">
+    <div style="display:flex; justify-content:space-between; align-items:center; width:100%; max-width:400px; padding:10px;">
+        <span style="font-weight:bold; color:#6c5ce7;">Score: <span id="g-score">0</span></span>
+        <button onclick="askExitGame()" style="background:#ff7675; color:white; border:none; padding:5px 15px; border-radius:15px; font-weight:bold;">Exit</button>
+    </div>
+    <div id="q-box" style="background:var(--card-bg); color:var(--text-color); padding:20px; border-radius:15px; font-weight:bold; font-size:18px; margin:20px; width:90%; max-width:350px; text-align:center; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">Loading...</div>
+    <div id="opt-box" style="width:90%; max-width:350px;"></div>
+    <div id="expl-box" style="display:none; background:#fff3cd; color:#856404; padding:10px; margin-top:10px; border-radius:10px; width:90%;"></div>
+    
+    <div class="watermark-brand">
+        Want to be a Topper? Join <b>Tapas Sir!</b> <br>
+        <a href="tel:+918101355576">📞 8101355576</a>
+    </div>
+</div>
+
+<div id="coin-modal">
+    <div class="coin-modal-box">
+        <button onclick="document.getElementById('coin-modal').style.display='none'" style="position:absolute; top:10px; right:15px; background:transparent; border:none; font-size:20px; color:#999; cursor:pointer;">&times;</button>
+        <div class="coin-title">ধামাকা অফার! 🎉</div>
+        <div class="coin-sub">৫০০ কয়েন জমান আর টিউশন ফিস-এ<br><span style="color:#e74c3c; font-weight:bold; font-size:18px;">১০ টাকা ছাড় পান!</span></div>
+        <div class="coin-display">
+            <div style="font-size:14px; color:#555; margin-bottom:5px;">আপনার আছে:</div>
+            <div class="coin-amt"><span id="wallet-balance-mod">0</span> <i class="fa-solid fa-coins"></i></div>
+        </div>
+        <div class="coin-req" id="req-msg">আর 500 কয়েন লাগবে</div>
+        <button id="claim-btn" onclick="claimDiscount()" style="width:100%; padding:15px; border:none; border-radius:30px; font-weight:bold; color:white; background:#bdc3c7; margin-top:10px; font-family: 'Hind Siliguri', sans-serif;" disabled>Claim Discount</button>
+        <button onclick="document.getElementById('coin-modal').style.display='none'" style="width:100%; padding:10px; border:none; background:#ff7675; color:white; font-weight:bold; margin-top:10px; border-radius:30px;">Close</button>
+    </div>
+</div>
+
+<div id="payment-modal">
+    <div class="modal-box">
+        <h3 style="color:#6c5ce7; margin-bottom: 5px; line-height: 1.4;">Pay to Tapas Sir English Classes</h3>
+        <p style="color:#e17055; font-size: 13px; font-weight: bold; margin-top: 0;">(And Send the Screenshot)</p>
+        
+        <img id="upi-qr" src="" style="width:200px; height:200px; margin:10px 0; border:2px solid #eee; border-radius:10px;">
+        
+        <p style="font-weight:bold; font-size:18px; color:var(--text-color); margin: 10px 0; background: var(--bg-color); padding: 5px; border-radius: 5px; user-select: text !important; -webkit-user-select: text !important;">
+            tapasgorai15@ybl
+        </p>
+
+        <button onclick="copyUPI()" style="background:#2ecc71; color:white; width:100%; padding:12px; border:none; border-radius:8px; margin-top:5px; font-weight:bold; font-size:16px; cursor: pointer;">
+            <i class="fa-solid fa-copy"></i> Copy UPI ID
+        </button>
+
+        <button onclick="document.getElementById('payment-modal').style.display='none'" style="background:#ff4757; color:white; width:100%; padding:10px; border:none; border-radius:8px; margin-top:10px; font-weight:bold; cursor: pointer;">
+            Close
+        </button>
+    </div>
+</div>
+
+<div id="custom-alert-modal">
+    <div id="alert-box-inner" class="alert-box">
+        <h3 id="alert-title"></h3>
+        <p id="alert-text"></p>
+        <button id="alert-ok-btn" style="background:#0984e3; color:white; border:none; padding:10px 30px; border-radius:20px; font-weight:bold; cursor:pointer;">OK</button>
+    </div>
+</div>
+
+<div id="congrats-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:20000; align-items:center; justify-content:center; flex-direction:column; overflow-y:auto;">
+    <div id="win-card" class="modal-box">
+        </div>
+</div>
+
+<div id="exit-confirm" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:20000; align-items:center; justify-content:center; flex-direction:column;">
+    <div class="modal-box">
+        <h3>Quit Game?</h3>
+        <button onclick="exitGame(true)" style="background:#ff7675; color:white; width:100%; padding:10px; margin-bottom:10px; border:none; border-radius:10px;">Yes, Quit</button>
+        <button onclick="document.getElementById('exit-confirm').style.display='none'" style="background:#2ecc71; color:white; width:100%; padding:10px; border:none; border-radius:10px;">No, Continue</button>
+    </div>
+</div>
+
+<script>
+// --- LEAVE MODAL FUNCTION ---
+    window.askToLeave = function(phone, msg) {
+        let finalLink = "https://wa.me/" + phone + "?text=" + msg;
+        let btn = document.getElementById('final-leave-btn');
+        btn.onclick = function() { 
+            window.open(finalLink, '_blank'); 
+            document.getElementById('leave-confirm-modal').style.display = 'none';
+        };
+        document.getElementById('leave-confirm-modal').style.display = 'flex';
+    }
+
+    window.closeLeaveModal = function() {
+        document.getElementById('leave-confirm-modal').style.display = 'none';
+    }
+    const studentSheetId = '1vByRkC0wa_FusnZh0mx4aCjIfcGkwDR6hT-VPFZWWoQ'; 
+    const settingsSheetId = '1ZPpf2tTlVLsusmmZfKSAReYOcm0dTqyudSNqAI8qnDM';
+    const GAME_API = "https://script.google.com/macros/s/AKfycbwufOR5jv7IDMydEbAj9OlUvh3YTd2b-X23zhsNyPNAhEt2h1cFFVQBzgbWEjmnFb9uaQ/exec";
+    const sirPhone = "918101355576"; 
+    
+    let studentData = [], gameData = {};
+    let userCoins = parseInt(localStorage.getItem('tapasSirAppCoins')) || 0;
+    let shareStartTime = 0;
+let examLink = "";
+    
+    // --- SOUND & AUDIO CONTEXT ---
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playSound(type) {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        if (type === 'correct') {
+            // ✅ সঠিক উত্তর: সুন্দর মিউজিক্যাল টিউন (KBC স্টাইল)
+            const notes = [523.25, 659.25, 783.99, 1046.50]; 
+            notes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.type = 'triangle'; 
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + (i * 0.05));
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime + (i * 0.05));
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.5);
+                osc.start(audioCtx.currentTime + (i * 0.05));
+                osc.stop(audioCtx.currentTime + 1.5);
+            });
+
+        } else if (type === 'wrong') {
+            // ❌ ভুল উত্তর: হেভি ব্রাস হর্ন (Heavy Brass/Horn Effect) - KBC স্টাইল
+            // এখানে ৩টি লেয়ার একসঙ্গে বাজবে যাতে আওয়াজটা মোটা হয়
+            const freqs = [100, 105, 110]; // খুব কাছাকাছি ফ্রিকোয়েন্সি (Dissonant)
+            
+            freqs.forEach(f => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.type = 'sawtooth'; // কর্কশ আওয়াজের জন্য
+                
+                // পিচ ড্রপ (উপর থেকে নিচে নামবে)
+                osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(30, audioCtx.currentTime + 1);
+
+                // ভলিউম কন্ট্রোল
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1);
+
+                osc.start(); 
+                osc.stop(audioCtx.currentTime + 1);
+            });
+        }
+    }
+
+    // --- TEXT TO SPEECH (FIXED) ---
+    // --- আপডেট করা: হিউম্যান-লাইক ভয়েস (Dash বলবে) ---
+    function speak(text) {
+        // ১. আগের কথা থামিয়ে দেবে
+        window.speechSynthesis.cancel();
+
+        // ২. টেক্সট ক্লিন করা
+        let cleanText = text.replace("Unscramble:", "Arrange the letters: ");
+        
+        // 🔴 পরিবর্তন: এখন 'blank' না বলে 'dash' বলবে
+        cleanText = cleanText.replace(/_+/g, " dash "); 
+        cleanText = cleanText.replace(/-+/g, " dash ");
+
+        let utterance = new SpeechSynthesisUtterance(cleanText);
+        
+        // ৩. উন্নত ভয়েস খোঁজা (Google Voice)
+        let voices = window.speechSynthesis.getVoices();
+        let bestVoice = voices.find(v => v.name.includes('Google US English')) || 
+                        voices.find(v => v.name.includes('Google UK English Female')) || 
+                        voices.find(v => v.name.includes('Samantha')) || 
+                        voices.find(v => v.lang === 'en-US'); 
+
+        if (bestVoice) {
+            utterance.voice = bestVoice;
+        }
+
+        // ৪. টিউনিং
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;  // একটু ধীরে বলবে
+        utterance.pitch = 1.1; // গলার স্বর পরিষ্কার হবে
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // ভয়েস লিস্ট লোড হওয়ার জন্য
+    if (window.speechSynthesis) {
+    window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+}
+
+    const autoWords = [
+        "Abundant - প্রচুর", "Acquire - অর্জন করা", "Admire - প্রশংসা করা", "Ambitious - উচ্চাকাঙ্ক্ষী", "Ancient - প্রাচীন",
+        "Anxiety - উদ্বেগ", "Apparent - স্পষ্ট", "Arrogant - অহংকারী", "Artificial - কৃত্রিম", "Assemble - সমবেত করা",
+        "Astonish - বিস্মিত করা", "Attentive - মনোযোগী", "Awkward - বিশ্রী", "Baffle - বিভ্রান্ত করা", "Barren - উষর",
+        "Beautiful - সুন্দর", "Beneficial - উপকারী", "Benevolent - দয়ালু", "Betray - বিশ্বাসঘাতকতা করা", "Bitter - তিক্ত",
+        "Bizarre - অদ্ভুত", "Blame - দোষ দেওয়া", "Bold - সাহসী", "Borrow - ধার করা", "Brief - সংক্ষিপ্ত",
+        "Brilliant - মেধাবী", "Brutal - নিষ্ঠুর", "Calamity - বিপর্যয়", "Calm - শান্ত", "Candid - স্পষ্টবাদী",
+        "Capable - সক্ষম", "Captive - বন্দী", "Cautious - সতর্ক", "Cease - থামা", "Celebrate - উদযাপন করা",
+        "Challenge - চ্যালেঞ্জ", "Charming - কমনীয়", "Cheer - আনন্দ করা", "Clarity - স্পষ্টতা", "Clever - চালাক",
+        "Clumsy - আনাড়ি", "Coarse - অমসৃণ", "Colossal - বিশাল", "Combine - একত্রিত করা", "Comfort - আরাম",
+        "Command - আদেশ", "Commence - শুরু করা", "Compel - বাধ্য করা", "Competent - দক্ষ", "Complex - জটিল",
+        "Compliment - প্রশংসা", "Conceal - গোপন করা", "Concern - চিন্তা", "Condemn - নিন্দা করা", "Confess - স্বীকার করা",
+        "Conflict - দ্বন্দ্ব", "Confuse - বিভ্রান্ত করা", "Conquer - জয় করা", "Conscious - সচেতন", "Consent - সম্মতি",
+        "Consequence - ফলাফল", "Conserve - সংরক্ষণ করা", "Consider - বিবেচনা করা", "Construct - নির্মাণ করা", "Consume - ভোগ করা",
+        "Content - সন্তুষ্ট", "Contrary - বিপরীত", "Contribute - অবদান রাখা", "Convenient - সুবিধাজনক", "Convert - রূপান্তর করা",
+        "Convey - বহন করা", "Courage - সাহস", "Create - তৈরি করা", "Cruel - নিষ্ঠুর", "Curious - কৌতূহলী",
+        "Damp - স্যাঁতসেঁতে", "Dangerous - বিপজ্জনক", "Daring - সাহসী", "Decay - ক্ষয়", "Deceive - প্রতারণা করা",
+        "Decide - সিদ্ধান্ত নেওয়া", "Declare - ঘোষণা করা", "Decline - প্রত্যাখ্যান করা", "Decrease - কমানো", "Dedicate - উৎসর্গ করা",
+        "Defeat - পরাজিত করা", "Defend - রক্ষা করা", "Defer - স্থগিত করা", "Defy - অমান্য করা", "Delicate - সূক্ষ্ম",
+        "Delicious - সুস্বাদু", "Delight - আনন্দ", "Demand - দাবি করা", "Demolish - ধ্বংস করা", "Demonstrate - প্রদর্শন করা",
+        "Dense - ঘন", "Deny - অস্বীকার করা", "Depart - প্রস্থান করা", "Depend - নির্ভর করা", "Depress - বিষণ্ণ করা",
+        "Deprive - বঞ্চিত করা", "Describe - বর্ণনা করা", "Desert - মরুভূমি/ত্যাগ করা", "Deserve - যোগ্য হওয়া", "Desire - ইচ্ছা",
+        "Despair - হতাশা", "Destroy - ধ্বংস করা", "Detect - শনাক্ত করা", "Determine - সংকল্প করা", "Develop - উন্নতি করা",
+        "Devote - উৎসর্গ করা", "Diligent - পরিশ্রমী", "Diminish - কমানো", "Disaster - দুর্যোগ", "Discipline - শৃঙ্খলা",
+        "Disclose - প্রকাশ করা", "Discover - আবিষ্কার করা", "Discuss - আলোচনা করা", "Disease - রোগ", "Disguise - ছদ্মবেশ",
+        "Disgust - ঘৃণা", "Dismiss - বরখাস্ত করা", "Display - প্রদর্শন", "Dispute - বিবাদ", "Distinct - স্বতন্ত্র",
+        "Distinguish - পার্থক্য করা", "Distract - মনোযোগ সরানো", "Distress - বেদনা", "Distribute - বিতরণ করা", "Disturb - বিরক্ত করা",
+        "Diversity - বৈচিত্র্য", "Divide - ভাগ করা", "Divine - স্বর্গীয়", "Domestic - গৃহপালিত", "Dominant - প্রভাবশালী",
+        "Donate - দান করা", "Doubt - সন্দেহ", "Doze - তন্দ্রা", "Drag - টানা", "Drain - নিকাশী",
+        "Dramatic - নাটকীয়", "Dread - ভয়", "Dream - স্বপ্ন", "Dress - পোশাক", "Drift - ভেসে চলা",
+        "Drown - ডুবে যাওয়া", "Drowsy - তন্দ্রালু", "Dull - নিস্তেজ", "Durable - টেকসই", "Dusk - গোধূলি",
+        "Dynamic - গতিশীল", "Eager - আগ্রহী", "Earnest - আন্তরিক", "Eccentric - অদ্ভুত", "Economical - মিতব্যয়ী",
+        "Ecstasy - পরমানন্দ", "Educate - শিক্ষিত করা", "Effect - প্রভাব", "Efficient - দক্ষ", "Elaborate - বিস্তারিত",
+        "Elegant - মার্জিত", "Element - উপাদান", "Eliminate - বর্জন করা", "Eloquent - বাকপটু", "Embarrass - লজ্জিত করা",
+        "Embrace - আলিঙ্গন করা", "Emerge - নির্গত হওয়া", "Emergency - জরুরি অবস্থা", "Emotion - আবেগ", "Emphasis - জোর",
+        "Empire - সাম্রাজ্য", "Employ - নিযুক্ত করা", "Empty - খালি", "Enable - সক্ষম করা", "Enchant - মুগ্ধ করা",
+        "Encounter - সম্মুখীন হওয়া", "Encourage - উৎসাহিত করা", "Endure - সহ্য করা", "Enemy - শত্রু", "Energy - শক্তি",
+        "Enforce - বলবৎ করা", "Engage - নিযুক্ত করা", "Enhance - বৃদ্ধি করা", "Enjoy - উপভোগ করা", "Enormous - বিশাল",
+        "Enough - যথেষ্ট", "Enquire - অনুসন্ধান করা", "Enrage - রাগান্বিত করা", "Ensure - নিশ্চিত করা", "Entertain - বিনোদন দেওয়া",
+        "Enthusiasm - উৎসাহ", "Entire - সমগ্র", "Entrance - প্রবেশপথ", "Envious - ঈর্ষান্বিত", "Environment - পরিবেশ",
+        "Epidemic - মহামারী", "Equal - সমান", "Establish - স্থাপন করা", "Estimate - অনুমান করা", "Eternal - শাশ্বত",
+        "Evaluate - মূল্যায়ন করা", "Event - ঘটনা", "Evidence - প্রমাণ", "Evident - স্পষ্ট", "Evil - মন্দ",
+        "Exact - সঠিক", "Exaggerate - অতিরঞ্জিত করা", "Examine - পরীক্ষা করা", "Example - উদাহরণ", "Excellent - চমৎকার",
+        "Exception - ব্যতিক্রম", "Excess - অতিরিক্ত", "Exchange - বিনিময়", "Excite - উত্তেজিত করা", "Exclude - বাদ দেওয়া",
+        "Excuse - অজুহাত", "Execute - সম্পাদন করা", "Exercise - ব্যায়াম", "Exhaust - ক্লান্ত করা", "Exhibit - প্রদর্শন করা",
+        "Exist - অস্তিত্ব থাকা", "Expand - প্রসারিত করা", "Expect - আশা করা", "Expensive - ব্যয়বহুল", "Experience - অভিজ্ঞতা",
+        "Explain - ব্যাখ্যা করা", "Explode - বিস্ফোরিত হওয়া", "Explore - অন্বেষণ করা", "Expose - প্রকাশ করা", "Express - প্রকাশ করা",
+        "Extend - প্রসারিত করা", "External - বাহ্যিক", "Extinguish - নেভানো", "Extra - অতিরিক্ত", "Extract - নি্যাস করা",
+        "Extraordinary - অসাধারণ", "Extreme - চরম", "Fabricate - তৈরি করা", "Face - মুখমন্ডল/সম্মুখীন হওয়া", "Facility - সুবিধা",
+        "Fact - ঘটনা", "Fade - বিবর্ণ হওয়া", "Fail - ব্যর্থ হওয়া", "Faint - অজ্ঞান হওয়া", "Fair - ন্যায্য/সুন্দর",
+        "Faith - বিশ্বাস", "Fake - নকল", "Fall - পতন", "False - মিথ্যা", "Fame - খ্যাতি",
+        "Familiar - পরিচিত", "Famine - দুর্ভিক্ষ", "Famous - বিখ্যাত", "Fanatic - কট্টর", "Fancy - কল্পনা/শৌখিন",
+        "Fantastic - চমৎকার", "Far - দূর", "Farewell - বিদায়", "Fascinate - মুগ্ধ করা", "Fashion - ফ্যাশন",
+        "Fatal - মারাত্মক", "Fate - ভাগ্য", "Fatigue - ক্লান্তি", "Fault - দোষ", "Favor - অনুগ্রহ",
+        "Fear - ভয়", "Feast - ভোজ", "Feature - বৈশিষ্ট্য", "Feeble - দুর্বল", "Feed - খাওয়ানো",
+        "Feel - অনুভব করা", "Fellow - সঙ্গী", "Female - মহিলা", "Ferocious - হিংস্র", "Fertile - উর্বর",
+        "Festival - উৎসব", "Fetch - আনা", "Fiction - কল্পকাহিনী", "Fierce - ভয়ঙ্কর", "Fight - লড়াই",
+        "Figure - আকৃতি/সংখ্যা", "Fill - পূর্ণ করা", "Final - চূড়ান্ত", "Finance - অর্থ", "Find - খোঁজা",
+        "Fine - জরিমানা/সুন্দর", "Finish - শেষ করা", "Fire - আগুন", "Firm - দৃঢ়", "First - প্রথম",
+        "Fix - ঠিক করা", "Flame - শিখা", "Flash - ঝলক", "Flat - সমতল", "Flatter - তোষামোদ করা",
+        "Flavor - স্বাদ", "Flee - পালানো", "Fleet - দ্রুতগামী", "Flesh - মাংস", "Flexible - নমনীয়",
+        "Flight - উড্ডয়ন", "Float - ভাসমান", "Flock - পাল", "Flood - বন্যা", "Floor - মেঝে",
+        "Flourish - সমৃদ্ধি লাভ করা", "Flow - প্রবাহ", "Flower - ফুল", "Fluctuate - ওঠানামা করা", "Fluent - অনর্গল",
+        "Fluid - তরল", "Fly - ওড়া", "Focus - কেন্দ্রবিন্দু", "Fog - কুয়াশা", "Fold - ভাঁজ করা",
+        "Follow - অনুসরণ করা", "Folly - বোকামি", "Food - খাদ্য", "Fool - বোকা", "Forbid - নিষেধ করা",
+        "Force - শক্তি", "Forecast - পূর্বাভাস", "Foreign - বিদেশী", "Forest - বন", "Forever - চিরকাল",
+        "Forget - ভুলে যাওয়া", "Forgive - ক্ষমা করা", "Form - গঠন", "Formal - আনুষ্ঠানিক", "Former - প্রাক্তন",
+        "Fortunate - ভাগ্যবান", "Fortune - ভাগ্য", "Forward - এগিয়ে", "Foundation - ভিত্তি", "Fragile - ভঙ্গুর",
+        "Fragment - টুকরো", "Fragrance - সুবাস", "Frame - কাঠামো", "Frank - খোলামেলা", "Fraud - প্রতারণা",
+        "Free - মুক্ত", "Freedom - স্বাধীনতা", "Freeze - জমে যাওয়া", "Frequent - ঘন ঘন", "Fresh - তাজা",
+        "Friend - বন্ধু", "Fright - ভয়", "Front - সামনে", "Fruit - ফল", "Frustrate - হতাশ করা",
+        "Fuel - জ্বালানী", "Fulfill - পূরণ করা", "Full - পূর্ণ", "Fun - মজা", "Function - অনুষ্ঠান/কাজ",
+        "Fund - তহবিল", "Fundamental - মৌলিক", "Funeral - শেষকৃত্য", "Funny - মজার", "Furious - ক্ষিপ্ত",
+        "Furnish - সজ্জিত করা", "Furniture - আসবাবপত্র", "Future - ভবিষ্যৎ", "Gain - লাভ", "Gale - ঝড়",
+        "Gallery - গ্যালারি", "Game - খেলা", "Gang - দল", "Gap - ফাঁক", "Garbage - আবর্জনা",
+        "Garden - বাগান", "Garment - পোশাক", "Gate - ফটক", "Gather - জড়ো করা", "Gaze - একদৃষ্টিতে তাকানো",
+        "General - সাধারণ", "Generate - উৎপাদন করা", "Generous - উদার", "Genius - প্রতিভাবান", "Gentle - ভদ্র",
+        "Genuine - খাঁটি", "Gesture - অঙ্গভঙ্গি", "Get - পাওয়া", "Ghost - ভূত", "Giant - দৈত্য",
+        "Gift - উপহার", "Giggle - খিলখিল করে হাসা", "Give - দেওয়া", "Glad - খুশি", "Glance - একপলক দেখা",
+        "Glare - একদৃষ্টিতে তাকানো", "Glass - কাচ", "Glimpse - একঝলক দেখা", "Global - বিশ্বব্যাপী", "Gloom - বিষণ্ণতা",
+        "Glorious - মহিমান্বিত", "Glory - মহিমা", "Glow - আভা", "Goal - লক্ষ্য", "God - ঈশ্বর",
+        "Gold - সোনা", "Good - ভালো", "Goods - মালপত্র", "Govern - শাসন করা", "Grace - অনুগ্রহ",
+        "Grade - গ্রেড/ধাপ", "Gradual - ধীরগতিতে", "Graduate - স্নাতক", "Grain - শস্য", "Grand - জাঁকজমকপূর্ণ",
+        "Grant - মঞ্জুর করা", "Grasp - আঁকড়ে ধরা", "Grass - ঘাস", "Grateful - কৃতজ্ঞ", "Grave - কবর/গম্ভীর",
+        "Great - মহান", "Greed - লোভ", "Green - সবুজ", "Greet - সম্ভাষণ করা", "Grey - ধূসর",
+        "Grief - শোক", "Grievance - অভিযোগ", "Grim - কঠোর", "Grin - দাঁত বের করে হাসা", "Grind - চূর্ণ করা",
+        "Grip - মুঠো", "Groan - আর্তনাদ করা", "Ground - মাটি", "Group - দল", "Grow - বৃদ্ধি করা",
+        "Guarantee - গ্যারান্টি", "Guard - পাহারা দেওয়া", "Guess - অনুমান করা", "Guest - অতিথি", "Guide - পথপ্রদর্শক",
+        "Guilt - অপরাধবোধ", "Habit - অভ্যাস", "Habitat - বাসস্থান", "Hair - চুল", "Half - অর্ধেক",
+        "Hall - হলঘর", "Halt - থামা", "Hammer - হাতুড়ি", "Hand - হাত", "Handle - সামলানো",
+        "Handsome - সুদর্শন", "Hang - ঝোলানো", "Happen - ঘটা", "Happy - সুখী", "Harass - হয়রানি করা",
+        "Harbor - বন্দর", "Hard - কঠিন", "Hardly - কদাচিৎ", "Hardship - কষ্ট", "Harm - ক্ষতি",
+        "Harmony - মিল", "Harsh - কঠোর", "Harvest - ফসল কাটা", "Haste - তাড়াহুড়ো", "Hat - টুপি",
+        "Hate - ঘৃণা করা", "Haul - টানা", "Have - আছে", "Hazard - বিপদ", "Head - মাথা",
+        "Heal - আরোগ্য লাভ করা", "Health - স্বাস্থ্য", "Hear - শোনা", "Heart - হৃদয়", "Heat - তাপ",
+        "Heaven - স্বর্গ", "Heavy - ভারী", "Heed - মনোযোগ দেওয়া", "Height - উচ্চতা", "Heir - উত্তরাধিকারী"
+    ];
+    function getAutoWord() { const now = new Date(); const start = new Date(now.getFullYear(), 0, 0); const diff = now - start; const oneDay = 1000 * 60 * 60 * 24; const dayOfYear = Math.floor(diff / oneDay); return autoWords[dayOfYear % autoWords.length]; }
+
+    function manualEnter() { sessionStorage.setItem('tapasAppEntered', 'true'); enterApp(); }
+    function enterApp() { document.getElementById('intro-screen').style.opacity = '0'; setTimeout(() => { document.getElementById('intro-screen').style.display = 'none'; document.getElementById('main-app').style.display = 'block'; fetchGlobalData(); }, 600); }
+    window.onload = function() { 
+        if(sessionStorage.getItem('tapasAppEntered') === 'true') { document.getElementById('intro-screen').style.display = 'none'; document.getElementById('main-app').style.display = 'block'; fetchGlobalData(); } 
+        updateWalletUI();
+        checkMonthlyReset();
+    };
+
+    function checkMonthlyReset() {
+        let m = new Date().getMonth();
+        if(localStorage.getItem('lastM') != m) {
+            userCoins = 0; localStorage.setItem('tapasSirAppCoins', 0);
+            localStorage.setItem('redeemedDate', '0'); 
+            localStorage.setItem('lastM', m);
+            alert("New Month! Coins reset to 0.");
+        }
+    }
+
+    function fetchGlobalData() {
+ // --- নতুন ভিজিটর কাউন্টার (New Counter) ---
+    // এটি চেক করবে এই মোবাইলে আগে কাউন্ট হয়েছে কিনা
+    if (!localStorage.getItem('hasVisitedApp')) {
+        // যদি না হয়ে থাকে, তবে আপনার নতুন শিটে খবর পাঠাবে
+        fetch("https://script.google.com/macros/s/AKfycbwaRazcuIam6xFZSOlkxwT2QwoL9XUE10zWo5Ok2QzuL_AjzAg-fREQJbvWUfogFXYn/exec");
+        
+        // এবং মেমোরিতে লিখে রাখবে যে কাউন্ট হয়ে গেছে
+        localStorage.setItem('hasVisitedApp', 'true');
+    }
+    // ------------------------------------------
+        let s1 = document.createElement('script'); s1.src = `https://docs.google.com/spreadsheets/d/${settingsSheetId}/gviz/tq?tqx=responseHandler:handleSettingsData&t=${new Date().getTime()}`; document.body.appendChild(s1);
+        let s2 = document.createElement('script'); s2.src = `https://docs.google.com/spreadsheets/d/${studentSheetId}/gviz/tq?tqx=responseHandler:handleStudentData&t=${new Date().getTime()}`; document.body.appendChild(s2);
+        
+        fetch(GAME_API)
+            .then(res => res.json())
+            .then(data => {
+                gameData = data;
+                console.log("All Games Loaded");
+            })
+            .catch(err => console.error("Game Load Error", err));
+    }
+
+    window.handleSettingsData = function(json) {
+        if (!json || !json.table || !json.table.rows) return;
+        const rows = json.table.rows;
+        let titleRow = rows[0].c; 
+        let dataRow = rows[1] ? rows[1].c : rows[0].c; 
+        let r = dataRow; 
+
+        if(r[0]?.v) { document.getElementById('sir-msg-box').style.display='block'; document.getElementById('sir-msg-content').innerText=r[0].v; }
+        if(r[1]?.v) document.getElementById('yt-promo-btn').href = r[1].v;
+        if(r[3]?.v) { document.getElementById('topper-section').style.display='block'; document.getElementById('topper-name').innerText=r[3].v; }
+        // লিংক ২ বা ৩ নম্বর লাইনে যেখানেই থাক, খুঁজে নেবে
+    if(rows[0] && rows[0].c[4]?.v) { examLink = rows[0].c[4].v; }
+    if(rows[1] && rows[1].c[4]?.v) { examLink = rows[1].c[4].v; }
+        if(r[9]?.v) { document.getElementById('top-earner-section').style.display='block'; document.getElementById('top-earner-name').innerText=r[9].v; }
+        if(r[8]?.v) { document.getElementById('marquee-box').style.display='block'; document.getElementById('marquee-content').innerText=r[8].v; }
+        if(r[7]?.v) { document.getElementById('admission-tag').style.display='block'; document.getElementById('tag-text').innerText=r[7].v; }
+
+        document.getElementById('daily-word').innerText = getAutoWord();
+
+        if(r[5]?.v) {
+            document.getElementById('exam-timer').style.display='block';
+            let dStr = r[6]?.v ? r[6].v.toString() : "";
+            if(dStr) {
+                let date = dStr.includes("Date") ? new Date(dStr.match(/\d+/g)[0], dStr.match(/\d+/g)[1], dStr.match(/\d+/g)[2]) : new Date(dStr);
+                let diff = Math.ceil((date - new Date())/(1000*60*60*24));
+                document.getElementById('days-left').innerText = (diff>0?diff:0) + " Days";
+            }
+            document.getElementById('exam-name').innerText = r[5].v || "Exam";
+        }
+
+        if(titleRow[12]?.v) {
+            document.getElementById('exam-timer-2').style.display='block';
+            let dStr2 = titleRow[13]?.v ? titleRow[13].v.toString() : "";
+            if(dStr2) {
+                let date2 = dStr2.includes("Date") ? new Date(dStr2.match(/\d+/g)[0], dStr2.match(/\d+/g)[1], dStr2.match(/\d+/g)[2]) : new Date(dStr2);
+                let diff2 = Math.ceil((date2 - new Date())/(1000*60*60*24));
+                document.getElementById('days-left-2').innerText = (diff2>0?diff2:0) + " Days";
+            }
+            document.getElementById('exam-name-2').innerText = titleRow[12].v || "HS Exam";
+        }
+
+        if(r[10]?.v || r[11]?.v) { 
+            document.getElementById('video-section').style.display='block'; 
+            setupVideoCard('video1-card', r[10]?.v); 
+            setupVideoCard('video2-card', r[11]?.v); 
+        }
+
+        let pdfHTML = "";
+        for(let i=14; i<=23; i++) {
+            let link = r[i]?.v;         
+            let name = titleRow[i]?.v;  
+            if(link && link.includes("http")) {
+                pdfHTML += `<a href="${link}" target="_blank" class="pdf-btn"><i class="fa-solid fa-file-pdf"></i> ${name || 'Note'}</a>`;
+            }
+        }
+        document.getElementById('pdf-container').innerHTML = pdfHTML || "<p style='text-align:center; color:#666;'>No notes available.</p>";
+    };
+
+    window.handleStudentData = function(json) { if (json) studentData = json.table.rows; };
+
+    function setupVideoCard(id, url) { 
+        if(!url) { document.getElementById(id).style.display='none'; return; }
+        let vidId = url.match(/(?:youtu\.be\/|youtube\.com\/(?:.*v=|.*\/))([^"&?\/\s]{11})/);
+        if(vidId) {
+            let card = document.getElementById(id); card.style.display='block'; 
+            card.innerHTML = `<img src="https://img.youtube.com/vi/${vidId[1]}/hqdefault.jpg"><div class="play-icon"></div>`;
+            card.onclick = () => window.location.href = url;
+        }
+    }
+
+    // --- গ্লোবাল ভেরিয়েবল (ভাই-বোনদের ডাটা রাখার জন্য) ---
+    let foundStudents = [];
+
+    // --- আপডেট করা সার্চ ফাংশন (মেমোরি সিস্টেম সহ) ---
+    // --- আপডেট করা সার্চ ফাংশন (ইন্টারনেট চেক + মেমোরি সিস্টেম) ---
+    function startSearch() {
+        // ১. সবার আগে ইন্টারনেট চেক
+        if (!navigator.onLine) {
+            document.getElementById('offline-modal').style.display = 'flex';
+            return; // ইন্টারনেট না থাকলে এখানেই থেমে যাবে, আর খুঁজবে না
+        }
+
+        let p = document.getElementById('phoneInput').value.trim();
+        
+        // === সিক্রেট বার্থডে চেকার (Code: 0000) ===
+        if(p === "0000") {
+            let today = new Date();
+            let day = String(today.getDate()).padStart(2, '0');
+            let mon = String(today.getMonth() + 1).padStart(2, '0');
+            let todayCode = `${day}/${mon}`; 
+
+            let bdayList = [];
+            studentData.forEach(row => {
+                let sName = row.c[1]?.v;
+                let sPhone = row.c[0]?.v;
+                let sDOB = row.c[9]?.f || row.c[9]?.v || ""; 
+                
+                if(sName && sDOB && String(sDOB).includes(todayCode)) {
+                    bdayList.push({name: sName, phone: sPhone});
+                }
+            });
+
+            document.getElementById('result-content').style.display='block';
+            document.getElementById('home-content').style.display='none';
+            document.getElementById('search-section').style.display='none';
+            document.getElementById('app-header').style.display='none';
+            document.getElementById('marquee-box').style.display='none';
+
+            let listHTML = "";
+            if(bdayList.length > 0) {
+                bdayList.forEach(st => {
+                    listHTML += `
+                    <div style="background:white; padding:10px; margin:10px 0; border-radius:10px; border-left:5px solid #e17055; text-align:left; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                        <div style="font-weight:bold; font-size:16px;">${st.name}</div>
+                        <a href="https://wa.me/91${st.phone}?text=Happy%20Birthday%20${st.name}!%20Best%20wishes%20from%20Tapas%20Sir." target="_blank" style="text-decoration:none; color:#0984e3; font-weight:bold; font-size:14px;">
+                           <i class="fa-brands fa-whatsapp"></i> Wish Now
+                        </a>
+                    </div>`;
+                });
+                document.getElementById('result-content').innerHTML = `
+                    <h2 style="color:#6c5ce7;">🎂 Today's Birthdays (${bdayList.length})</h2>
+                    ${listHTML}
+                    <button class="back-btn" onclick="goBack()">BACK TO HOME</button>
+                `;
+                confetti({ particleCount: 300, spread: 100, origin: { y: 0.6 }, zIndex: 30000 });
+            } else {
+                document.getElementById('result-content').innerHTML = `
+                    <h2 style="color:#666;">No Birthdays Today! 😐</h2>
+                    <p>আজ কারো জন্মদিন নেই।</p>
+                    <button class="back-btn" onclick="goBack()">BACK TO HOME</button>
+                `;
+            }
+            return; 
+        }
+        // ============================================
+
+        // === স্টুডেন্ট খোঁজা ===
+        foundStudents = studentData.filter(r => r.c[0]?.v == p);
+
+        if(foundStudents.length === 0) {
+            document.getElementById('statusMsg').innerHTML = "<span style='color:red;'>Not Found!</span>";
+            return;
+        }
+
+        // ✅ মেমোরিতে লিখে রাখা হলো "ইনি স্টুডেন্ট"
+        localStorage.setItem('isTapasStudent', 'true'); 
+
+        if(foundStudents.length === 1) {
+            showProfile(foundStudents[0]); 
+        } 
+        else {
+            let selectionHTML = `<h3 style="color:#0984e3; margin-bottom:20px;">Select Profile (${foundStudents.length} Found)</h3>`;
+            
+            foundStudents.forEach((s, index) => {
+                let name = s.c[1]?.v;
+                let cls = s.c[2]?.v;
+                selectionHTML += `
+                <div onclick="showProfile(foundStudents[${index}])" style="background:white; padding:15px; margin-bottom:15px; border-radius:12px; border-left:6px solid #e17055; box-shadow:0 4px 10px rgba(0,0,0,0.1); cursor:pointer; text-align:left; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <div style="font-weight:bold; font-size:18px; color:#2d3436;">${name}</div>
+                        <div style="font-size:14px; color:#636e72;">Class: ${cls}</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color:#b2bec3;"></i>
+                </div>`;
+            });
+
+            selectionHTML += `<button class="back-btn" onclick="goBack()">BACK</button>`;
+
+            document.getElementById('home-content').style.display='none';
+            document.getElementById('search-section').style.display='none';
+            document.getElementById('app-header').style.display='none';
+            document.getElementById('marquee-box').style.display='none';
+            document.getElementById('result-content').style.display='block';
+            document.getElementById('result-content').innerHTML = `
+                <div style="text-align:center; padding:20px;">
+                    ${selectionHTML}
+                </div>
+            `;
+        }
+    }
+
+    // --- ২. প্রোফাইল দেখানোর ফাংশন (সব ডিজাইন এখানে আছে) ---
+    function showProfile(s) {
+        let c = s.c;
+        let name = c[1]?.v || "Student"; 
+        let join = c[3]?.f || c[3]?.v || "N/A"; 
+        let month = c[4]?.v || "Running"; 
+        let dob = c[9]?.f || c[9]?.v || ""; 
+
+        let note = c[8]?.v ? `<div class="private-note">🔴 NOTE: ${c[8].v}</div>` : "";
+        let today = new Date().toLocaleDateString('en-GB');
+        let leaveMsg = `Sir, I am ${name}.%0aI want to leave tuition from today (${today}).%0aReason: _`;
+
+        // বার্থডে লজিক (ভয়েস + কার্ড)
+        let bdayMsg = "";
+        let dateObj = new Date();
+        let day = String(dateObj.getDate()).padStart(2, '0');
+        let mon = String(dateObj.getMonth() + 1).padStart(2, '0');
+        let todayCode = `${day}/${mon}`; 
+
+        if (dob && String(dob).includes(todayCode)) {
+            confetti({ particleCount: 300, spread: 100, origin: { y: 0.6 }, zIndex: 30000 });
+            if (window.speechSynthesis) {
+    window.speechSynthesis.cancel();
+}
+            
+            // কথা বলার সিস্টেম চেক করে তবেই কথা বলবে
+if (window.speechSynthesis) {
+    let text = `Happy Birthday ${name}! Best wishes from Tapas Sir.`;
+    let utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US'; utterance.rate = 0.9;
+    window.speechSynthesis.speak(utterance);
+}
+            bdayMsg = `
+            <div style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); padding: 15px; border-radius: 12px; margin-bottom: 20px; animation: pulseBtn 2s infinite; border: 2px solid white; box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);">
+                <h2 style="margin:0; font-size: 22px; color:#c0392b;">🎂 Happy Birthday! 🎙️</h2>
+                <p style="margin:5px 0; font-size:13px; color:#d35400;">Wishing you a great year ahead!</p>
+            </div>`;
+        }
+        
+        if(document.getElementById('admission-tag')) document.getElementById('admission-tag').style.display='none';
+        document.getElementById('result-content').style.display='block';
+        document.getElementById('home-content').style.display='none';
+        document.getElementById('search-section').style.display='none';
+        document.getElementById('app-header').style.display='none';
+        document.getElementById('marquee-box').style.display='none';
+        
+        document.getElementById('result-content').innerHTML = `
+            <div class="result-box" style="padding:20px; border-radius:15px; background:var(--card-bg); box-shadow:0 4px 15px rgba(0,0,0,0.1); text-align:center;">
+                
+                ${bdayMsg} 
+
+                <h2 style="margin:0; color:#0984e3; text-transform:uppercase; font-weight:800;">${name}</h2>
+                <p style="color:#666; margin:5px 0;">Class: <b>${c[2]?.v}</b></p>
+                <p style="font-size:12px; color:#aaa;">Joined: ${join}</p>
+                
+                <hr style="border:1px dashed #ddd; margin:15px 0;">
+                
+                <div style="background:#e3f2fd; padding:15px; border-radius:12px; margin-bottom:15px; border:1px solid #90caf9; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <span style="color:#1565c0; font-size:14px; font-weight:bold; text-transform:uppercase; letter-spacing:1px;">Paid Upto</span><br>
+                    <span style="font-size:28px; font-weight:900; color:#0d47a1; display:block; margin-top:5px;">${month}</span>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; gap:10px;">
+                    <div style="flex:1; background:${c[5]?.v.toLowerCase().includes('paid')?'#e8f5e9':'#ffebee'}; padding:10px; border-radius:10px; border:1px solid ${c[5]?.v.toLowerCase().includes('paid')?'#a5d6a7':'#ef9a9a'};">
+                        <span style="font-size:12px; color:#555;">Status</span><br>
+                        <b style="color:${c[5]?.v.toLowerCase().includes('paid')?'green':'red'}; font-size:18px;">${c[5]?.v}</b>
+                    </div>
+                    <div style="flex:1; background:#fff3e0; padding:10px; border-radius:10px; border:1px solid #ffe0b2;">
+                        <span style="font-size:12px; color:#555;">Dues</span><br>
+                        <b style="color:#e65100; font-size:18px;">₹${c[6]?.v || 0}</b>
+                    </div>
+                </div>
+
+                ${note}
+            </div>
+
+            <button onclick="window.askToLeave('${sirPhone}', '${leaveMsg}')" style="background:#ff4757; color:white; width:100%; padding:12px; border:none; border-radius:10px; font-weight:bold; margin-top:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3);">
+    <i class="fa-solid fa-person-walking-arrow-right"></i> টিউশন ছেড়ে দিতে চাই (Leave)
+</button>
+
+            <button class="back-btn" onclick="goBack()">BACK TO HOME</button>
+
+            <div class="watermark-brand" style="margin-top: 30px; text-align: center;">
+                Want to be a Topper? Join <b>Tapas Sir!</b> <br>
+                <a href="tel:+918101355576" style="color: #e17055; text-decoration: none; font-weight: 700; border-bottom: 1px dashed #e17055;">📞 8101355576</a>
+            </div>
+            <div class="footer" style="margin-top: 10px; text-align: center;">© 2026 Tapas Sir English Classes</div>
+        `;
+    }
+
+    let curG = [], curI = 0, score = 0, curZone = '', gType = '';
+
+    function openGameMenu(z) {
+        curZone = z;
+        
+        // গেম ডেটা লোড না হলে ওয়ার্নিং দেবে এবং OK বাটন আসবে
+        if(Object.keys(gameData).length === 0) { 
+            showCustomAlert("গেম লোড হচ্ছে... দয়া করে ৫ সেকেন্ড অপেক্ষা করুন! ⏳", false, false); 
+            return; 
+        }
+
+        document.getElementById('game-menu-modal').style.display='flex';
+        document.getElementById('menu-title').innerText = z === 'kids' ? "🌈 Kids Zone" : "🎓 Adult Zone";
+        let list = document.getElementById('game-list'); list.innerHTML = "";
+        
+        if(z === 'kids') {
+            const ks = [{k:'quiz',n:'Quiz Master'},{k:'word',n:'Word Magic'},{k:'fill',n:'Missing Link'},{k:'article',n:'Article King'},{k:'odd',n:'Odd Man Out'},{k:'spell',n:'Spelling Bee'}];
+            ks.forEach(x => list.innerHTML += `<button class="g-btn" onclick="initGame('kids','${x.k}')">${x.n}</button>`);
+        } else {
+            const as = ['Mix','Prep','Tense','Voice','Article', 'Narration', 'Degree', 'Phrasal Verb'];
+            as.forEach(x => list.innerHTML += `<button class="g-btn" onclick="initGame('adult','${x}')">${x} Battle</button>`);
+            list.innerHTML += `<button class="g-btn" onclick="openExamHall()">📝 Exam Hall (Live Exam)</button>`;
+        }
+    }
+
+    function closeGameMenu() { document.getElementById('game-menu-modal').style.display='none'; }
+
+    function initGame(z, t) {
+        gType = t; score = 0; curI = 0;
+        
+        let raw = (z==='adult') ? gameData['adult'] : gameData[t];
+        
+        // ফিল্টার লজিক
+        if(z==='adult' && t!='Mix') {
+             curG = raw ? raw.filter(x => x.Category == t) : [];
+        } else { curG = raw; } // Mix হলে সব প্রশ্ন নেবে
+        
+        if(!curG || curG.length==0) { showCustomAlert("No Questions Found!", false, false); return; }
+        
+        // শাফল (Shuffle) করা
+        curG = curG.sort(()=>0.5-Math.random());
+
+        // 🔴 পরিবর্তন: যদি 'Mix' গেম হয়, তাহলে সব প্রশ্ন রাখবে। অন্য গেম হলে মাত্র ৫টা নেবে।
+        if(t !== 'Mix') {
+            curG = curG.slice(0,5);
+        }
+        
+        closeGameMenu();
+        document.getElementById('game-play-modal').style.display='flex';
+        loadQ();
+    }
+
+    // --- আপডেট: ফাঁকা বা ভুল প্রশ্ন স্কিপ করার ব্যবস্থা ---
+    function getVal(obj, searchKeys) {
+        if(!obj) return "";
+        let targets = searchKeys.map(k => k.toLowerCase().trim());
+        
+        for (let key in obj) {
+            if (targets.includes(key.toLowerCase().trim())) {
+                let val = obj[key];
+                // সংখ্যা (0) বা টেক্সট যাই হোক, ফাঁকা না হলেই নেবে
+                if (val !== undefined && val !== null && String(val).trim().length > 0) {
+                    return val; 
+                }
+            }
+        }
+        return ""; 
+    }
+
+    function loadQ() {
+        if(curI >= curG.length) { finishGame(); return; } 
+        
+        let q = curG[curI];
+        document.getElementById('g-score').innerText = score;
+        
+        let qText = getVal(q, ['question', 'Question', 'q', 'Q', 'Questions', 'scrambled', 'word', 'Scrambled', 'Sentence']);
+        
+        if (!qText) {
+            console.log("Skipping bad question...");
+            curI++; loadQ(); return;
+        }
+
+        let qBox = document.getElementById('q-box');
+        
+        // 🔴 পরিবর্তন: প্রশ্নের আগে নাম্বার (curI + 1) যোগ করা হলো
+        let qNumber = `<span style="color:#e17055; font-size:20px; margin-right:8px;">${curI + 1}.</span>`;
+
+        if (gType === 'word') {
+        let scrambledText = qText.replace("Unscramble: ", "");
+        
+        // এখানে আমরা হিন্ট খুঁজছি
+        let myHint = q.Hint || q.hint || q.Meaning || q.H || "";
+
+        // গোয়েন্দা পার্ট: যদি হিন্ট না পায়, তবে পুরো ডাটা দেখাবে
+        if (!myHint) {
+             myHint = "Data: " + JSON.stringify(q);
+        }
+
+        qBox.innerHTML = `
+            <h3 style="color:#6c5ce7; margin-bottom:5px;">🔠 Arrange Letters</h3>
+            <div style="font-size: 28px; letter-spacing: 8px; font-weight: bold; color:var(--text-color); margin: 15px 0; text-transform:uppercase;">${scrambledText}</div>
+            
+            <div style="margin-top:15px;">
+                <details>
+                    <summary style="cursor:pointer; background:#ff9f43; color:white; padding:8px 20px; border-radius:30px; display:inline-block; font-weight:bold; outline:none;">
+                        💡 Show Hint
+                    </summary>
+                    <div style="margin-top:10px; padding:10px; background:#fff3e0; border-radius:10px; color:#d35400; border:1px dashed #e67e22; word-wrap: break-word; font-family: monospace; font-size: 12px;">
+                        ${myHint}
+                    </div>
+                </details>
+            </div>
+        `;
+    } else {
+            // নাম্বারিং সহ প্রশ্ন
+            qBox.innerHTML = `${qNumber} ${qText} <button class="speak-btn" onclick="speak('${qText}')"><i class="fa-solid fa-volume-high"></i></button>`;
+        }
+        
+        document.getElementById('expl-box').style.display='none';
+        let box = document.getElementById('opt-box'); box.innerHTML = "";
+        
+        let ans = getVal(q, ['answer', 'Answer', 'ans', 'Ans', 'correct', 'Correct']);
+
+        if(gType === 'word' || gType === 'fill') {
+            box.innerHTML = `<input id="ti" style="width:100%;" placeholder="Type answer..."><button onclick="checkT('${ans}')" style="background:#6c5ce7; color:white; width:100%; padding:12px; border:none; margin-top:10px; border-radius:10px;">Check</button>`;
+        } else {
+            let arr = [];
+            let o1 = getVal(q, ['Option 1', 'option 1', 'op1', 'A', 'a']);
+            let o2 = getVal(q, ['Option 2', 'option 2', 'op2', 'B', 'b']);
+            let o3 = getVal(q, ['Option 3', 'option 3', 'op3', 'C', 'c']);
+            let o4 = getVal(q, ['Option 4', 'option 4', 'op4', 'D', 'd']);
+
+            if(gType === 'article') arr = ['A','An','The'];
+            else if(gType === 'spell') { let wrong = getVal(q, ['wrong', 'Wrong']); arr = [ans, wrong]; }
+            else { arr = [o1, o2, o3, o4]; }
+            
+            arr.filter(x => x && String(x).trim() !== "" && String(x).toLowerCase() !== "undefined").sort(()=>0.5-Math.random()).forEach(o => {
+                let b = document.createElement('button'); b.className = 'q-opt-btn'; b.innerText = o;
+                let expl = getVal(q, ['explanation', 'Explanation', 'Expl', 'expl']);
+                b.onclick = () => checkB(b, o, ans, expl);
+                box.appendChild(b);
+            });
+        }
+    }
+
+    function checkB(b, u, c, e) {
+        document.querySelectorAll('.q-opt-btn').forEach(x => x.disabled=true);
+        
+        if(String(u).trim().toLowerCase() === String(c).trim().toLowerCase()) {
+            b.classList.add('correct'); score++; 
+            playSound('correct');
+            showCustomAlert("Correct! 🎉", true, false); 
+            setTimeout(() => { closeCustomAlert(); curI++; loadQ(); }, 1500); 
+        } else {
+            b.classList.add('wrong'); playSound('wrong');
+            
+            // 🔴 পরিবর্তন: Mix Battle-এ ভুল করলেই খেলা শেষ (Survival Mode)
+            if(gType === 'Mix') {
+                showCustomAlert("ইস! Wrong Answer! Game Over আরো একবার চেষ্টা করো!❌", false, false);
+                setTimeout(() => { closeCustomAlert(); finishGame(); }, 2000);
+            } else {
+                // অন্য গেমে ভুল করলেও পরের প্রশ্নে যাবে
+                let msg = "Wrong! ❌ Ans: " + c;
+                if(e) msg += "\n💡 " + e;
+                showCustomAlert(msg, false, true); 
+            }
+        }
+    }
+function checkT(ans) {
+        let inputVal = document.getElementById('ti').value.trim();
+        
+        if(!inputVal) { 
+            showCustomAlert("Please type an answer!", false, false); 
+            return; 
+        }
+
+        // সঠিক উত্তর হলে
+        if(inputVal.toLowerCase() === String(ans).trim().toLowerCase()) {
+            playSound('correct');
+            showCustomAlert("Correct! 🎉", true, false);
+            setTimeout(() => { 
+                closeCustomAlert(); 
+                curI++; 
+                loadQ(); 
+            }, 1500); 
+        } else {
+            // 🔴 পরিবর্তন: ভুল হলে এখন সঠিক উত্তর দেখিয়ে দেবে
+            playSound('wrong');
+            let msg = "Wrong! ❌ Correct Ans: " + ans;
+            
+            // ৩য় প্যারামিটার 'true' দেওয়া হলো, যাতে OK করলে পরের প্রশ্নে যায়
+            showCustomAlert(msg, false, true); 
+        }
+    }
+    
+    function finishGame() {
+        let modal = document.getElementById('congrats-modal');
+        let card = document.getElementById('win-card');
+        
+        // ১. নিরাপদ মেমোরি লোড (Loss Count)
+let lossCount = 0;
+try {
+    // মেমোরি থেকে লস কাউন্ট আনার চেষ্টা
+    let savedLoss = localStorage.getItem('tapasGameLossCount');
+    // যদি কিছু পায় তো ভালো, না পেলে ০ ধরবে
+    lossCount = savedLoss ? parseInt(savedLoss) : 0;
+} catch (err) {
+    console.log("Memory access failed for lossCount");
+    lossCount = 0; // এরর হলে ০ ধরবে
+}
+
+// ২. নিরাপদ স্টুডেন্ট চেক
+let isMyStudent = null;
+try {
+    isMyStudent = localStorage.getItem('isTapasStudent');
+} catch (err) {
+    console.log("Memory access failed for isMyStudent");
+    isMyStudent = null;
+}
+        let commonBtns = `
+        <div style="display:flex; gap:10px; margin-top:15px;">
+            <button onclick="endGameSession()" style="background:#0984e3; flex:1; color:white; padding:10px; border:none; border-radius:10px; font-weight:bold;">Play Again</button>
+            <button onclick="exitToHome()" style="background:#ff7675; flex:1; color:white; padding:10px; border:none; border-radius:10px; font-weight:bold;">Exit</button>
+        </div>
+        <a href="https://g.page/r/CSGJlhLtgSMcEAI/review" target="_blank" class="google-review-btn" style="width:100%; box-sizing:border-box; margin-top:10px;">
+            <span class="star">★</span> Rate Us on Google
+        </a>`;
+
+        if(gType === 'Mix') {
+            if(score > 10) confetti({ particleCount: 200, spread: 90, zIndex: 30000 });
+            card.innerHTML = `
+                <h1 style="font-size:50px; margin:0;">${score>5?'🤩':'😐'}</h1>
+                <h2 style="color:var(--text-color); margin-top:5px;">Game Over!</h2>
+                <div style="font-size: 16px; color:#666;">Total Score</div>
+                <div style="font-size: 60px; font-weight: 800; color: #6c5ce7; line-height:1;">${score}</div>
+                ${commonBtns}`;
+        } 
+        else {
+            if(score === 5) { 
+                // 🎉 জিতলে (5/5) -> এখানে চ্যালেঞ্জ বাটন যোগ হয়েছে
+                confetti({ particleCount: 200, spread: 90, zIndex: 30000 });
+                // ২. নিরাপদ সাউন্ড প্লেয়ার
+        try {
+            // আপনার অডিও লিঙ্কটি এখানে বসানো হলো
+            let winSound = new Audio("https://codeskul.com/save_sounds/win.mp3"); 
+            winSound.volume = 0.6;
+            // গান না বাজলেও যেন গেম না থামে
+            winSound.play().catch(function(e){ console.log("Sound play failed"); });
+        } catch (err) {
+            console.log("Audio system error");
+        }
+
+        // ৩. নিরাপদ স্টোরেজ সেভ
+        try {
+            localStorage.setItem('tapasGameLossCount', 0);
+        } catch (err) {
+            console.log("Storage save error");
+        }
+
+                if (curZone === 'adult') { addCoins(5); }
+                
+                // 🔥 নতুন: চ্যালেঞ্জ বাটন
+                let challengeBtn = `
+                <button onclick="challengeFriend()" style="background: linear-gradient(45deg, #8e44ad, #9b59b6); width:100%; color:white; padding:12px; border:none; border-radius:10px; font-weight:bold; margin-top:10px; box-shadow:0 4px 10px rgba(142, 68, 173, 0.4); animation: pulseBtn 2s infinite; display:flex; align-items:center; justify-content:center; gap:8px;">
+                    <i class="fa-brands fa-whatsapp" style="font-size:20px;"></i> Challenge Friend (Beat Me!)
+                </button>`;
+                
+                let content = (curZone === 'kids') ? 
+                    `<h1 style="font-size:40px; margin:0;">🎉</h1><h2>Congratulations!</h2><p>Score: 5/5</p><input id="win-name" class="win-inp" placeholder="Name"><input id="win-class" class="win-inp" placeholder="Class"><input id="win-vill" class="win-inp" placeholder="Village"><button class="wp-btn" onclick="sendKidsReport()">Send Report</button>` : 
+                    `<h1 style="font-size:40px; margin:0;">🎉</h1><h2>Congratulations!</h2><p>+5 Coins Added! 🪙</p><button class="wp-btn" onclick="sendAdultReport()">Send Report</button>`;
+                
+                // চ্যালেঞ্জ বাটনটি এখানে যোগ করা হলো
+                card.innerHTML = content + challengeBtn + commonBtns;
+            } 
+            else { 
+                // হেরে গেলে (৫ এর কম)
+                lossCount++; 
+                
+                // ৩ বার হারার পর মেসেজ দেবে (আপনার কথামতো ৩ করা হয়েছে)
+                if(lossCount >= 3) {
+                    // ৩ বার হারলে মেসেজ দেখাবে এবং কাউন্টার ০ করে দেবে যাতে আবার খেলতে পারে
+        try {
+            localStorage.setItem('tapasGameLossCount', 0); 
+        } catch (err) {
+            console.log("Reset loss count error");
+        }
+
+                    if(isMyStudent) {
+                        // 👉 স্টুডেন্টদের জন্য (মোটিভেশন)
+                        speakSmartMessage(true);
+                        card.innerHTML = `
+                            <h1 style="font-size:50px; margin:0;">📚</h1>
+                            <h2 style="color:#d63031; margin-bottom:5px;">মনোযোগ দাও!</h2>
+                            <div style="font-size: 40px; font-weight: 800; color: #ff7675;">${score}/5</div>
+                            <div style="background:#e3f2fd; padding:15px; border-radius:12px; margin:10px 0; border:2px solid #0984e3; text-align:center;">
+                                <p style="font-size:14px; color:#2c3e50; margin:0; font-weight:bold;">তুমি তো আমাদের স্টুডেন্ট! 💪</p>
+                                <p style="font-size:12px; color:#555; margin-top:5px;">হাল ছেড়ো না। ক্লাসের পড়াগুলো ভালো করে রিভাইস দাও, তুমিও ৫-এ ৫ পাবে।</p>
+                            </div>
+                            ${commonBtns}`;
+                    } else {
+                        // 👉 বাইরের লোকদের জন্য (বিজ্ঞাপন)
+                        speakSmartMessage(false);
+                        card.innerHTML = `
+                            <h1 style="font-size:50px; margin:0;">🤔</h1>
+                            <h2 style="color:#d63031; margin-bottom:5px;">বারবার ভুল হচ্ছে?</h2>
+                            <div style="font-size: 40px; font-weight: 800; color: #ff7675;">${score}/5</div>
+                            <div style="background:#fff3cd; padding:15px; border-radius:12px; margin:10px 0; border:2px dashed #f1c40f; text-align:center; animation: pulseBtn 2s infinite;">
+                                <b style="color:#856404; font-size:15px;">গ্রামার শিখতে চাও?</b>
+                                <p style="font-size:13px; color:#555; margin:8px 0;">সময় নষ্ট না করে আজই তাপস স্যারের ক্লাসে ভর্তি হও।</p>
+                                <a href="tel:+918101355576" style="background:#00b894; color:white; padding:8px 20px; border-radius:20px; text-decoration:none; font-size:14px; font-weight:bold; display:inline-block;">
+                                   📞 Call Sir Now
+                                </a>
+                            </div>
+                            ${commonBtns}`;
+                    }
+                } 
+                else {
+                    // সাধারণ হার (১-২ বার)
+                    localStorage.setItem('tapasGameLossCount', lossCount);
+                    card.innerHTML = `
+                        <h1 style="font-size:50px; margin:0;">😐</h1>
+                        <h2>Nice Try!</h2>
+                        <div style="font-size: 50px; font-weight: 800; color: #ff7675; margin: 10px 0;">${score}/5</div>
+                        <div style="font-size: 14px; color: #666;">আর একটু প্র্যাকটিস করলেই পারবে!</div>
+                        ${commonBtns}`;
+                }
+            }
+        }
+        modal.style.display='flex';
+    }
+
+    // --- মিষ্টি গলার ভয়েস ফাংশন ---
+    function speakSmartMessage(isStudent) {
+        window.speechSynthesis.cancel();
+        let text = "";
+        
+        if(isStudent) {
+            text = "একটু শোনো! তুমি তো আমাদেরই স্টুডেন্ট। হাল ছেড়ো না। ক্লাসে আরো মন দিয়ে পড়াশোনা করো, তুমি ঠিক পারবে।";
+        } else {
+            text = "হ্যালো! বারবার চেষ্টা করেও যখন হচ্ছে না, তখন আর সময় নষ্ট কেন? আজই তাপস স্যারের ক্লাসে ভর্তি হও, ইংরেজি একদম সহজ হয়ে যাবে।";
+        }
+        
+        let msg = new SpeechSynthesisUtterance(text);
+        
+        // ভয়েস সিলেকশন
+        let voices = window.speechSynthesis.getVoices();
+        let bestVoice = voices.find(v => v.name.includes('Google') && v.lang.includes('bn')) || 
+                        voices.find(v => v.lang.includes('bn-IN')) ||
+                        voices.find(v => v.lang.includes('bn'));
+
+        if (bestVoice) {
+            msg.voice = bestVoice;
+        }
+
+        msg.lang = 'bn-IN';
+        msg.rate = 0.85; 
+        msg.pitch = 1.1; 
+        
+        window.speechSynthesis.speak(msg);
+    }
+
+    function sendKidsReport() {
+        let n = document.getElementById('win-name').value;
+        let c = document.getElementById('win-class').value;
+        let v = document.getElementById('win-vill').value;
+        if(!n || !c) { alert("Please enter Name and Class!"); return; }
+        let msg = `*🎉 KIDS ZONE WINNER 🎉*%0aName: ${n}%0aClass: ${c}%0aVillage: ${v}%0aScore: 5/5%0aGame: ${gType}`;
+        window.open(`https://wa.me/${sirPhone}?text=${msg}`, '_blank');
+    }
+
+    function sendAdultReport() {
+        let msg = `🎓 ADULT ZONE WINNER 🎓 Sir, I got 5 out of 5 in ${gType} Battle!`;
+        window.open(`https://wa.me/${sirPhone}?text=${msg}`, '_blank');
+    }
+
+    function askExitGame() { document.getElementById('exit-confirm').style.display='flex'; }
+    function exitGame(yes) {
+        if(yes) {
+            document.getElementById('game-play-modal').style.display='none';
+            document.getElementById('congrats-modal').style.display='none';
+            openGameMenu(curZone); 
+        }
+        document.getElementById('exit-confirm').style.display='none';
+    }
+    
+    function endGameSession() { document.getElementById('congrats-modal').style.display='none'; initGame(curZone, gType); }
+    function exitToHome() { 
+        document.getElementById('congrats-modal').style.display='none'; 
+        document.getElementById('game-play-modal').style.display='none'; 
+        openGameMenu(curZone); 
+    }
+
+    function toggleAcc(b) {
+        b.classList.toggle("active");
+        let p = b.nextElementSibling;
+        if (p.style.maxHeight) { 
+            p.style.maxHeight = null; 
+            setTimeout(()=> p.style.padding = "0", 300);
+        } else { 
+            p.style.padding = "0 15px"; 
+            p.style.maxHeight = p.scrollHeight + "px"; 
+        }
+    }
+
+    function updateWalletUI() {
+        document.getElementById('coin-balance').innerText = userCoins;
+        let modBal = document.getElementById('wallet-balance-mod');
+        if(modBal) modBal.innerText = userCoins;
+        
+        let reqMsg = document.getElementById('req-msg');
+        let btn = document.getElementById('claim-btn');
+        let currentMonth = new Date().getMonth();
+        let lastRedeem = localStorage.getItem('redeemedDate');
+        
+        if(lastRedeem == currentMonth) {
+            if(reqMsg) reqMsg.innerText = "এই মাসে আপনি অফারটি নিয়েছেন!";
+            if(btn) { btn.disabled = true; btn.style.background = "#bdc3c7"; btn.innerText = "Already Claimed"; }
+        } else if(userCoins >= 500) { 
+            if(reqMsg) reqMsg.innerText = "অভিনন্দন! আপনি অফারটি নিতে পারেন।";
+            if(btn) { btn.disabled=false; btn.style.background="#27ae60"; btn.innerText = "Claim Discount"; }
+        } else { 
+            let need = 500 - userCoins;
+            if(reqMsg) reqMsg.innerText = `আর ${need} কয়েন লাগবে`;
+            if(btn) { btn.disabled=true; btn.style.background="#bdc3c7"; btn.innerText = "Claim Discount"; }
+        }
+    }
+
+    function addCoins(n) { userCoins += n; localStorage.setItem('tapasSirAppCoins', userCoins); updateWalletUI(); }
+    
+    function openCoinModal() { updateWalletUI(); document.getElementById('coin-modal').style.display='flex'; }
+    
+    function claimDiscount() {
+        if(userCoins>=500) { 
+            userCoins-=500; 
+            localStorage.setItem('tapasSirAppCoins', userCoins); 
+            localStorage.setItem('redeemedDate', new Date().getMonth()); 
+            updateWalletUI(); 
+            window.open(`https://wa.me/918101355576?text=Sir, I redeemed 500 coins for 10Rs Discount.`); 
+            document.getElementById('coin-modal').style.display='none'; 
+        }
+    }
+    
+    function startSmartShare() {
+        if(navigator.share) {
+            shareStartTime = Date.now();
+            navigator.share({title:'Tapas Sir App', text:'Join English Classes!', url:window.location.href})
+            .then(() => { console.log('Share prompt opened'); })
+            .catch((e) => { console.log('Share failed', e); });
+            document.addEventListener("visibilitychange", checkShareReturn);
+        } else { showCustomAlert("Link Copied! (Use mobile to earn coins)", true, false); }
+    }
+
+    function checkShareReturn() {
+        if (document.visibilityState === 'visible') {
+            let timeSpent = Date.now() - shareStartTime;
+            document.removeEventListener("visibilitychange", checkShareReturn); 
+            
+            if (timeSpent >= 15000) { 
+                // ১৫ সেকেন্ড বা তার বেশি হলে কয়েন পাবে
+                addCoins(5); 
+                showCustomAlert("Share Successful! +5 Coins 🎉", true, false); 
+            }
+            else { 
+                // 🔴 চালাকি: ১৫ সেকেন্ডের কম হলে টাইমের কথা বলব না।
+                // শুধু বলব "Share Failed" বা "তুমি নিজেকে খুব চালাক মনে করো!😎"।
+                showCustomAlert("Share failed! ❌ (Please share properly)", false, false); 
+            }
+        }
+    }
+
+    function openPaymentModal() { document.getElementById('payment-modal').style.display='flex'; document.getElementById('upi-qr').src = `https://quickchart.io/qr?text=upi://pay?pa=tapasgorai15@ybl&pn=TapasSir&cu=INR&size=200`; }
+    function copyUPI() {
+        let textToCopy = "tapasgorai15@ybl";
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showCustomAlert("UPI ID Copied! ✅ Pay & Send Screenshot.", true, false);
+                setTimeout(closeCustomAlert, 3000); 
+            }).catch(() => { fallbackCopy(textToCopy); });
+        } else { fallbackCopy(textToCopy); }
+    }
+
+    function fallbackCopy(text) {
+        let textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed"; textArea.style.left = "-9999px"; 
+        document.body.appendChild(textArea); textArea.focus(); textArea.select();
+        try {
+            document.execCommand('copy');
+            showCustomAlert("UPI ID Copied! ✅ Pay & Screenshot পাঠাও Sir কে.", true, false);
+            setTimeout(closeCustomAlert, 3000); 
+        } catch (err) { showCustomAlert("Failed to Copy! Type manually.", false, false); }
+        document.body.removeChild(textArea);
+    }
+    function sendComplaint() { let t = document.getElementById('complaintText').value; if(t) window.open(`https://wa.me/918101355576?text=Complaint: ${t}`); }
+    
+    function showCustomAlert(m, isSuccess, manualWait) {
+        let box = document.getElementById('alert-box-inner');
+        document.getElementById('alert-text').innerText = m;
+        let btn = document.getElementById('alert-ok-btn');
+        if(isSuccess) {
+            box.className = "alert-box alert-correct"; document.getElementById('alert-title').innerText = "Awesome! 🎉"; btn.style.display = "none"; 
+        } else {
+            box.className = "alert-box alert-wrong"; document.getElementById('alert-title').innerText = "Oops! 😐"; btn.style.display = "inline-block"; 
+            btn.onclick = function() { closeCustomAlert(); if(manualWait) { curI++; loadQ(); } };
+        }
+        document.getElementById('custom-alert-modal').style.display='flex';
+    }
+    function closeCustomAlert() { document.getElementById('custom-alert-modal').style.display='none'; }
+    function openExamHall() {
+        if(examLink && examLink.length > 5) {
+            document.getElementById('exam-confirm-modal').style.display = 'flex';
+        } else {
+            showCustomAlert("বর্তমানে কোনো পরীক্ষা নেই! (No Exam Active Now)", false, false);
+        }
+    }
+
+    function startActualExam() {
+        document.getElementById('exam-confirm-modal').style.display = 'none';
+        window.open(examLink, '_blank');
+    }
+// ১. অটোমেটিক বার্থডে চেকার টাইমার
+    let bdayCheckInterval = setInterval(() => {
+        if(typeof studentData !== 'undefined' && studentData.length > 0) {
+            showHomepageBirthdays();
+            clearInterval(bdayCheckInterval); 
+        }
+    }, 2000);
+
+    // ২. হোমপেজে বার্থডে ফাংশন (সেফ + স্ক্রল সিস্টেম)
+    function showHomepageBirthdays() {
+        let today = new Date();
+        let day = String(today.getDate()).padStart(2, '0');
+        let mon = String(today.getMonth() + 1).padStart(2, '0');
+        let todayCode = `${day}/${mon}`; 
+
+        let bdayList = [];
+        
+        // ডাটা চেক (ফোন নম্বর নেওয়া হচ্ছে না)
+        if(typeof studentData !== 'undefined') {
+            studentData.forEach(row => {
+                let sName = row.c[1]?.v;
+                let sClass = row.c[2]?.v;
+                let sDOB = row.c[9]?.f || row.c[9]?.v || ""; 
+                
+                if(sName && sDOB && String(sDOB).includes(todayCode)) {
+                    bdayList.push({name: sName, cls: sClass});
+                }
+            });
+        }
+
+        let container = document.getElementById('homepage-bday');
+        
+        if(bdayList.length > 0) {
+            let html = `
+            <div style="background: linear-gradient(135deg, #8e44ad, #c0392b); padding: 15px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); color: white; text-align: center; border: 2px solid #fff;">
+                <h3 style="margin:0 0 10px 0; font-size:15px; color:#f1c40f; text-transform:uppercase; letter-spacing:1px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom:5px;">
+                    🎉 Today's Stars (${bdayList.length}) 🎉
+                </h3>
+                <div style="max-height: 150px; overflow-y: auto; padding-right: 5px;">
+            `;
+            
+            bdayList.forEach(st => {
+                html += `
+                <div style="background: rgba(255,255,255,0.2); margin-bottom: 8px; padding: 8px 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="text-align: left;">
+                        <div style="font-weight: bold; font-size: 14px;">${st.name}</div>
+                        <div style="font-size: 11px; opacity: 0.9;">Class: ${st.cls}</div>
+                    </div>
+                    <div style="background: white; color: #c0392b; padding: 4px 8px; border-radius: 15px; font-size: 10px; font-weight: bold;">
+                        🎂 Happy B'day
+                    </div>
+                </div>`;
+            });
+
+            html += `</div></div>`; 
+            container.innerHTML = html;
+            container.style.display = 'block';
+            try { confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } }); } catch(e){}
+        } else {
+            container.style.display = 'none';
+        }
+    }
+
+    // ৩. ব্যাক ফাংশন (ফিক্সড)
+    function goBack() {
+        document.getElementById('result-content').style.display = 'none';
+        document.getElementById('home-content').style.display = 'block';
+        document.getElementById('search-section').style.display = 'block';
+        
+        // ফিক্স: ব্র্যান্ডিং নাম সোজা রাখার জন্য
+        document.getElementById('app-header').style.display = 'block'; 
+        
+        if(document.getElementById('marquee-box')) {
+            document.getElementById('marquee-box').style.display = 'block';
+        }
+        document.getElementById('phoneInput').value = '';
+        document.getElementById('statusMsg').innerHTML = '';
+        window.speechSynthesis.cancel(); 
+    }
+
+// --- ৪. স্মার্ট ব্যাক ফাংশন (লিস্ট মনে রাখবে) ---
+    function goBack() {
+        let resultBox = document.getElementById('result-content');
+        
+        // লজিক: যদি একাধিক ছাত্র (foundStudents) মেমোরিতে থাকে 
+        // এবং আমরা এখন লিস্ট পেজে নেই (মানে প্রোফাইল দেখছি), তাহলে লিস্টে ফেরত যাব
+        if(typeof foundStudents !== 'undefined' && foundStudents.length > 1 && !resultBox.innerHTML.includes('Select Profile')) {
+            renderSiblingList(); // নিচে এই ফাংশন আছে
+            return; // এখানেই থামবে, হোমপেজে যাবে না
+        }
+
+        // সাধারণ কাজ: হোমপেজে ফিরে যাওয়া
+        forceGoHome();
+    }
+
+    // --- ৫. ভাই-বোনদের লিস্ট পুনরায় দেখানোর ফাংশন ---
+    function renderSiblingList() {
+        let selectionHTML = `<h3 style="color:#0984e3; margin-bottom:20px;">Select Profile (${foundStudents.length} Found)</h3>`;
+            
+        foundStudents.forEach((s, index) => {
+            let name = s.c[1]?.v;
+            let cls = s.c[2]?.v;
+            
+            // এখানে foundStudents ভেরিয়েবল ব্যবহার করা হয়েছে যা আপনার কোডে আগেই আছে
+            selectionHTML += `
+            <div onclick="showProfile(foundStudents[${index}])" style="background:white; padding:15px; margin-bottom:15px; border-radius:12px; border-left:6px solid #e17055; box-shadow:0 4px 10px rgba(0,0,0,0.1); cursor:pointer; text-align:left; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <div style="font-weight:bold; font-size:18px; color:#2d3436;">${name}</div>
+                    <div style="font-size:14px; color:#636e72;">Class: ${cls}</div>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color:#b2bec3;"></i>
+            </div>`;
+        });
+
+        // লিস্ট পেজের ব্যাক বাটন (যেটা টিপলে সোজা হোমপেজে যাবে)
+        selectionHTML += `<button class="back-btn" onclick="forceGoHome()">BACK TO HOME</button>`;
+
+        let resultBox = document.getElementById('result-content');
+        resultBox.innerHTML = `<div style="text-align:center; padding:20px;">${selectionHTML}</div>`;
+        resultBox.style.display = 'block';
+        
+        // অন্য সেকশন লুকানো
+        document.getElementById('home-content').style.display='none';
+        document.getElementById('search-section').style.display='none';
+        document.getElementById('app-header').style.display='none';
+        if(document.getElementById('marquee-box')) document.getElementById('marquee-box').style.display='none';
+    }
+
+    // --- ৬. জোর করে হোমপেজে যাওয়ার ফাংশন ---
+    function forceGoHome() {
+        document.getElementById('result-content').style.display = 'none';
+        document.getElementById('home-content').style.display = 'block';
+        document.getElementById('search-section').style.display = 'block';
+        document.getElementById('app-header').style.display = 'block';
+        
+        if(document.getElementById('marquee-box')) {
+            document.getElementById('marquee-box').style.display = 'block';
+        }
+        
+        document.getElementById('phoneInput').value = '';
+        document.getElementById('statusMsg').innerHTML = '';
+        window.speechSynthesis.cancel();
+        
+        // মেমোরি ক্লিয়ার করা হলো যাতে পরের সার্চে সমস্যা না হয়
+        foundStudents = []; 
+    }
+    // --- অটোমেটিক গ্রিটিং (সময়ের সাথে) ---
+    function showGreeting() {
+        let h = new Date().getHours();
+        let greet = "Welcome Back! 👋";
+        if(h < 12) greet = "Good Morning, Champion! ☀️";
+        else if(h < 17) greet = "Good Afternoon! 🌤️";
+        else greet = "Good Evening! 🌙";
+
+        let header = document.getElementById('app-header');
+        if(header && !document.getElementById('greet-msg')) {
+            let p = document.createElement('p');
+            p.id = 'greet-msg';
+            p.style.color = '#e17055';
+            p.style.fontWeight = 'bold';
+            p.style.fontSize = '14px';
+            p.style.marginTop = '-5px';
+            p.style.marginBottom = '10px';
+            p.innerText = greet;
+            header.insertBefore(p, header.children[1]); 
+        }
+    }
+    setTimeout(showGreeting, 1000);
+
+    // --- চ্যালেঞ্জ ফ্রেন্ড এবং ইন্টারনেট লজিক ---
+    function challengeFriend() {
+        let msg = `🔥 আমি তাপস স্যারের অ্যাপে গ্রামার কুইজে 5-এ 5 পেয়েছি! তুই কি আমাকে হারাতে পারবি? সাহস থাকলে ট্রাই কর: https://script.google.com/macros/s/AKfycbwaRazcuIam6xFZSOlkxwT2QwoL9XUE10zWo5Ok2QzuL_AjzAg-fREQJbvWUfogFXYn/exec`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+    // --- ৪. অ্যাপ আপডেট চেকার ---
+    function checkUpdate() {
+        const currentVer = "1.0"; 
+        const scriptURL = "https://script.google.com/macros/s/AKfycbyMZa-P41FL_hqol0BE_j4ga3KRPW6LEw3YzCLfrK28a43gDCT9wSqLF0tAG4U3i1X3/exec";
+        
+        fetch(scriptURL + "?type=check")
+        .then(res => res.json())
+        .then(data => {
+            if (data.version && String(data.version) !== currentVer) {
+                document.getElementById('update-modal').style.display = 'flex';
+                document.getElementById('update-btn-link').href = data.link; 
+            }
+        })
+        .catch(e => console.log("Update check skipped"));
+    }
+    checkUpdate();
+
+    window.addEventListener('offline', () => document.getElementById('offline-modal').style.display = 'flex');
+    window.addEventListener('online', () => document.getElementById('offline-modal').style.display = 'none');
+    
+</script>
+<div id="exam-confirm-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:20000; align-items:center; justify-content:center; flex-direction:column; backdrop-filter: blur(5px);">
+    <div class="modal-box" style="border-top: 5px solid #00b894; animation: slideUp 0.3s ease-out;">
+        <h2 style="color:#00b894; margin-top:0; font-size: 24px;">Exam Time! 📝</h2>
+        <p style="color:var(--sub-text); font-size: 16px; margin: 15px 0;">আপনি কি এখন পরীক্ষা শুরু করতে প্রস্তুত?</p>
+        
+        <div style="display:flex; gap:15px; width:100%; margin-top: 20px;">
+            <button onclick="document.getElementById('exam-confirm-modal').style.display='none'" 
+                    style="flex:1; padding:12px; border-radius:12px; border:none; background:#ff7675; color:white; font-weight:bold; cursor:pointer; box-shadow: 0 4px 10px rgba(255, 118, 117, 0.3);">
+                না (Cancel)
+            </button>
+            <button onclick="startActualExam()" 
+                    style="flex:1; padding:12px; border-radius:12px; border:none; background:#00b894; color:white; font-weight:bold; cursor:pointer; box-shadow: 0 4px 10px rgba(0, 184, 148, 0.3);">
+                হ্যাঁ (Start Exam)
+            </button>
+        </div>
+    </div>
+</div>
+<div id="offline-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.95); z-index:50000; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+    <i class="fa-solid fa-wifi" style="font-size:50px; color:#ff7675; margin-bottom:20px;"></i>
+    <h2 style="color:#2d3436; margin:0;">No Internet! 😢</h2>
+    <p style="color:#3a1c5a;">মজা পেয়েছ ইন্টারনেট কানেকশন না ON করেই দেখতে পাবে!</p>
+    <button onclick="window.location.reload()" style="background:#0984e3; color:white; padding:10px 20px; border:none; border-radius:20px; font-weight:bold; margin-top:10px;">Retry</button>
+</div>
+<div id="update-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:60000; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+    <h1 style="font-size:60px; margin:0;">🚀</h1>
+    <h2 style="color:white; margin:10px 0;">New Update Available!</h2>
+    <p style="color:#b2bec3; font-size:14px; margin-bottom:20px;">পুরনো ভার্সনটি আর কাজ করবে না।<br>দয়া করে আপডেট করুন।</p>
+    <a id="update-btn-link" href="#" style="background:#00cec9; color:#2d3436; padding:12px 30px; border-radius:30px; text-decoration:none; font-weight:bold; font-size:16px; box-shadow:0 4px 15px rgba(0, 206, 201, 0.4);">
+       Download Now ⬇️
+    </a>
+</div>
+<div id="leave-confirm-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:25000; align-items:center; justify-content:center; flex-direction:column; backdrop-filter: blur(5px);">
+    <div class="modal-box" style="border-top: 5px solid #ff7675; animation: slideUp 0.3s ease-out; text-align: center;">
+        <h1 style="font-size: 50px; margin: 0;">😢</h1>
+        <h2 style="color:#d63031; margin-top:10px;">সত্যিই কি চলে যাবে?</h2>
+        <p style="color:#666; font-size: 15px; margin: 15px 0; line-height: 1.5;">
+            তাপস স্যারের ক্লাস ছেড়ে দিলে অনেক কিছু মিস করবে! <br>
+            আর একবার ভেবে দেখো?
+        </p>
+        
+        <div style="display:flex; gap:10px; margin-top: 20px;">
+            <button onclick="closeLeaveModal()" style="flex:1; padding:12px; border-radius:10px; border:none; background:#00b894; color:white; font-weight:bold; cursor:pointer; box-shadow: 0 4px 10px rgba(0, 184, 148, 0.3);">
+                না, আমি থাকব! 💪
+            </button>
+            <button id="final-leave-btn" onclick="" style="flex:1; padding:12px; border-radius:10px; border:none; background:#ff7675; color:white; font-weight:bold; cursor:pointer; box-shadow: 0 4px 10px rgba(255, 118, 117, 0.3);">
+                হ্যাঁ, ছেড়ে দেব 😔
+            </button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
